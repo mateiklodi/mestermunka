@@ -1,0 +1,23 @@
+NordTech – kabelezesi tabla (Packet Tracer)
+ISP G0/0         <-> R-HQ G0/0          Copper Straight-Through
+ISP G0/2         <-> R-DEB G0/0         Copper Straight-Through
+ISP G0/1         <-> INTERNET-SRV Fa0   Copper Straight-Through
+R-HQ S0/3/0      <-> R-GYOR S0/3/0      Serial DCE (R-HQ oldalon a DCE vég!)
+R-HQ G0/1        <-> MLS1 Gi1/0/1       Copper Straight-Through
+R-HQ G0/2        <-> MLS2 Gi1/0/1       Copper Straight-Through
+MLS1 Gi1/0/23    <-> MLS2 Gi1/0/23      Copper Cross-Over
+MLS1 Gi1/0/24    <-> MLS2 Gi1/0/24      Copper Cross-Over
+MLS1 Gi1/0/2     <-> SW-A1 Gi0/1        Copper Cross-Over
+MLS2 Gi1/0/2     <-> SW-A1 Gi0/2        Copper Cross-Over
+MLS1 Gi1/0/3     <-> ASA G1/1           Copper Straight-Through
+ASA G1/2         <-> SW-SRV Gi0/1       Copper Straight-Through
+SW-SRV Fa0/1     <-> SRV-WIN Fa0        Copper Straight-Through
+SW-SRV Fa0/2     <-> SRV-LNX Fa0        Copper Straight-Through
+SW-A1 Fa0/1      <-> PC-IRODA1 Fa0      Copper Straight-Through
+SW-A1 Fa0/11     <-> PC-PENZUGY1 Fa0    Copper Straight-Through
+SW-A1 Fa0/22     <-> PC-ADMIN Fa0       Copper Straight-Through
+SW-A1 Fa0/21     <-> AP-HQ Port0        Copper Straight-Through
+R-GYOR G0/0      <-> SW-GYOR Gi0/1      Copper Straight-Through
+SW-GYOR Fa0/1    <-> PC-GYOR1 Fa0       Copper Straight-Through
+R-DEB G0/1       <-> SW-DEB Gi0/1       Copper Straight-Through
+SW-DEB Fa0/1     <-> PC-DEB1 Fa0        Copper Straight-Through
