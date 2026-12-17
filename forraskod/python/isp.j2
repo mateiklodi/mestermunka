@@ -1,0 +1,16 @@
+! ==== {{ name }} ({{ d.model }}) – internetszolgaltato szimulacio, generalva ====
+hostname {{ name }}
+no ip domain-lookup
+enable secret {{ g.enable_secret }}
+ipv6 unicast-routing
+{% for i in d.interfaces %}interface {{ i.name }}
+ description {{ i.desc }}
+ ip address {{ i.ip }} {{ i.mask }}
+{% if i.v6 %} ipv6 address {{ i.v6 }}
+{% endif %} no shutdown
+ exit
+{% endfor %}
+! ---- Statikus utak a ceg publikus blokkjai fele ----
+{% for r in d.static_routes %}ip route {{ r.net }} {{ r.mask }} {{ r.nh }}
+{% endfor %}end
+write memory

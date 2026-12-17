@@ -1,0 +1,22 @@
+! ==== {{ name }} ({{ d.model }}) – generálva: generate.py, NE szerkeszd kézzel ====
+! Beillesztés: enable -> configure terminal -> másold be -> end -> write memory
+hostname {{ name }}
+no ip domain-lookup
+enable secret {{ g.enable_secret }}
+service password-encryption
+banner motd #{{ g.banner }}#
+ip domain-name {{ g.domain }}
+username {{ g.admin_user }} privilege 15 secret {{ g.admin_secret }}
+! SSH (vty csak SSH, csak a management halobol - ACL 10)
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit {{ g.mgmt_acl_net }}
+line console 0
+ password {{ g.console_password }}
+ login
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+ exit

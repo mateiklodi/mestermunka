@@ -1,0 +1,78 @@
+{% include 'common.j2' %}
+ip routing
+ipv6 unicast-routing
+! ---- VLAN-ok ----
+{% for v in vlans %}vlan {{ v.id }}
+ name {{ v.name }}
+ exit
+{% endfor %}
+! ---- L2 redundancia: Rapid PVST+ (gyokerhid megosztva az HSRP aktivval) ----
+spanning-tree mode rapid-pvst
+spanning-tree vlan {{ d.stp_primary | join(',') }} root primary
+spanning-tree vlan {{ d.stp_secondary | join(',') }} root secondary
+! ---- L2 redundancia: EtherChannel (LACP) a ket MLS kozott ----
+interface range {{ d.etherchannel[0] }} - {{ d.etherchannel[-1].split('/')[-1] }}
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode active
+ exit
+interface Port-channel1
+ description EtherChannel MLS1-MLS2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan {{ trunk_vlans }}
+ exit
+{% for t in d.trunks %}interface {{ t.name }}
+ description {{ t.desc }}
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan {{ trunk_vlans }}
+ exit
+{% endfor %}{% if d.asa_port %}interface {{ d.asa_port.name }}
+ description {{ d.asa_port.desc }}
+ switchport mode access
+ switchport access vlan 254
+ spanning-tree portfast
+ exit
+{% endif %}
+! ---- Routolt uplink az R-HQ fele ----
+interface {{ d.uplink.name }}
+ description {{ d.uplink.desc }}
+ no switchport
+ ip address {{ d.uplink.ip }} {{ d.uplink.mask }}
+ ipv6 enable
+ ipv6 ospf {{ g.ospf_process }} area 0
+ no shutdown
+ exit
+! ---- SVI-k + L3 redundancia: HSRP (VIP = .1) ----
+{% for v in vlans if v.net %}interface Vlan{{ v.id }}
+ description {{ v.name }}
+ ip address {{ v.ip }} {{ v.mask }}
+ standby version 2
+ standby {{ v.id }} ip {{ v.vip }}
+ standby {{ v.id }} priority {{ 110 if v.hsrp_active == name else 100 }}
+ standby {{ v.id }} preempt
+{% if v.dhcp %} ip helper-address {{ dhcp_server }}
+{% endif %}{% if v.v6 %} ipv6 address {{ v.v6ip }}
+ ipv6 ospf {{ g.ospf_process }} area 0
+{% endif %} no shutdown
+ exit
+{% endfor %}
+! ---- Statikus ut a szerver-VLAN fele (az ASA mogott), OSPF-be terjesztve ----
+ip route 10.1.100.0 255.255.255.0 10.1.254.6
+! ---- OSPFv2 ----
+router ospf {{ g.ospf_process }}
+ router-id {{ d.router_id }}
+ passive-interface default
+ no passive-interface {{ d.uplink.name }}
+ network {{ d.uplink.ip }} 0.0.0.0 area 0
+{% for v in vlans if v.net %} network {{ v.net }} {{ v.wild }} area 0
+{% endfor %} redistribute static subnets
+ exit
+ipv6 router ospf {{ g.ospf_process }}
+ router-id {{ d.router_id }}
+ exit
+end
+write memory

@@ -1,0 +1,90 @@
+{% if d.security_license %}! --- ELOSZOR (IPsec-hez kell a security licenc), majd: end, write memory, reload ---
+! license boot module c2900 technology-package securityk9
+{% endif %}{% include 'common.j2' %}
+ipv6 unicast-routing
+{% for i in d.interfaces if i.ppp_peer %}username {{ i.ppp_peer }} password {{ g.ppp_chap_password }}
+{% endfor %}
+{% if d.ipsec_peer %}! ---- VPN: site-to-site IPsec, amely a GRE alagutat titkositja ----
+crypto isakmp policy 10
+ encryption aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+ exit
+crypto isakmp key {{ g.ipsec_psk }} address {{ d.ipsec_peer }}
+crypto ipsec transform-set NT-TS esp-aes 256 esp-sha-hmac
+ip access-list extended VPN-GRE
+ permit gre host {{ d.ipsec_local }} host {{ d.ipsec_peer }}
+ exit
+crypto map NT-MAP 10 ipsec-isakmp
+ set peer {{ d.ipsec_peer }}
+ set transform-set NT-TS
+ match address VPN-GRE
+ exit
+{% endif %}
+{% for aclname, rules in (d.acl_extended or {}).items() %}! ---- Biztonsag: kiterjesztett ACL ----
+ip access-list extended {{ aclname }}
+{% for r in rules %} {{ r }}
+{% endfor %} exit
+{% endfor %}
+{% for i in d.interfaces %}interface {{ i.name }}
+ description {{ i.desc }}
+ ip address {{ i.ip }} {{ i.mask }}
+{% if i.v6 == 'link-local' %} ipv6 enable
+{% elif i.v6 %} ipv6 address {{ i.v6 }}
+{% endif %}{% if i.v6 and i.ospf %} ipv6 ospf {{ g.ospf_process }} area 0
+{% endif %}{% if i.ppp_peer %} encapsulation ppp
+ ppp authentication chap
+{% endif %}{% if i.clock_rate %} clock rate {{ i.clock_rate }}
+{% endif %}{% if i.nat %} ip nat {{ i.nat }}
+{% endif %}{% if i.acl_in %} ip access-group {{ i.acl_in }} in
+{% endif %}{% if i.crypto_map %} crypto map NT-MAP
+{% endif %} no shutdown
+ exit
+{% endfor %}
+{% if d.tunnel %}! ---- GRE alagut (az IPsec titkositja, rajta fut az OSPF) ----
+interface {{ d.tunnel.name }}
+ ip address {{ d.tunnel.ip }} {{ d.tunnel.mask }}
+ tunnel source {{ d.tunnel.source }}
+ tunnel destination {{ d.tunnel.destination }}
+ exit
+{% endif %}
+{% for p in d.dhcp_pools or [] %}! ---- DHCP a routeren ----
+{% for e in p.exclude %}{% if loop.first %}ip dhcp excluded-address {{ p.exclude[0] }} {{ p.exclude[1] }}
+{% endif %}{% endfor %}ip dhcp pool {{ p.name }}
+ network {{ p.net }} {{ p.mask }}
+ default-router {{ p.gw }}
+ dns-server {{ p.dns }}
+ domain-name {{ g.domain }}
+ exit
+{% endfor %}
+! ---- Dinamikus forgalomiranyitas: OSPFv2 ----
+router ospf {{ g.ospf_process }}
+ router-id {{ d.router_id }}
+{% for i in d.interfaces if i.ospf %} network {{ i.ip }} 0.0.0.0 area 0
+{% endfor %}{% if d.tunnel %} network {{ d.tunnel.ip }} 0.0.0.0 area 0
+{% endif %}{% for i in d.interfaces if i.passive %} passive-interface {{ i.name }}
+{% endfor %}{% if d.ospf_default_originate %} default-information originate
+{% endif %} exit
+{% if d.interfaces | selectattr('v6') | selectattr('ospf') | list %}! ---- OSPFv3 (IPv6) ----
+ipv6 router ospf {{ g.ospf_process }}
+ router-id {{ d.router_id }}
+{% if d.ospf_default_originate %} default-information originate
+{% endif %} exit
+{% endif %}
+{% if d.default_route %}! ---- Statikus forgalomiranyitas: alapertelmezett ut az ISP fele ----
+ip route 0.0.0.0 0.0.0.0 {{ d.default_route.nh }}
+{% if d.default_route.v6_nh %}ipv6 route ::/0 {{ d.default_route.v6_nh }}
+{% endif %}{% endif %}
+{% if d.nat_router %}! ---- NAT: statikus (szerver) + dinamikus (pool) ----
+{% for s in n.static %}ip nat inside source static {{ s.inside }} {{ s.outside }}
+{% endfor %}ip nat pool {{ n.pool_name }} {{ n.pool_start }} {{ n.pool_end }} netmask {{ n.pool_mask }}
+{% for net in n.inside_nets %}access-list 1 permit {{ net }}
+{% endfor %}ip nat inside source list 1 pool {{ n.pool_name }}
+{% endif %}{% if d.pat %}! ---- NAT: PAT (overload) a kulso interfesz cimere ----
+access-list 1 permit {{ d.pat.net }}
+ip nat inside source list 1 interface {{ d.pat.interface }} overload
+{% endif %}
+end
+write memory

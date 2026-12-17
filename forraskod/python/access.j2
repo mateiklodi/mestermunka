@@ -1,0 +1,34 @@
+{% include 'common.j2' %}
+spanning-tree mode rapid-pvst
+{% for v in vlans %}vlan {{ v.id }}
+ name {{ v.name }}
+ exit
+{% endfor %}
+{% for p in d.access_ports %}interface range {{ p.range }}
+ description {{ p.desc }}
+ switchport mode access
+{% if p.vlan != 1 %} switchport access vlan {{ p.vlan }}
+{% endif %}{% if not p.range.startswith('Gig') %} spanning-tree portfast
+{% endif %} no shutdown
+ exit
+{% endfor %}
+{% for t in d.trunks or [] %}interface {{ t.name }}
+ description {{ t.desc }}
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan {{ trunk_vlans }}
+ exit
+{% endfor %}
+{% if d.unused %}! ---- Nem hasznalt portok lekapcsolva ----
+interface range {{ d.unused }}
+{% if has999 %} switchport access vlan 999
+{% endif %} shutdown
+ exit
+{% endif %}
+{% if d.mgmt %}interface Vlan{{ d.mgmt.vlan }}
+ ip address {{ d.mgmt.ip }} {{ d.mgmt.mask }}
+ no shutdown
+ exit
+ip default-gateway {{ d.mgmt.gw }}
+{% endif %}end
+write memory

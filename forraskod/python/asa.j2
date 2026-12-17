@@ -1,0 +1,38 @@
+! ==== {{ name }} (ASA {{ d.model }}) – hardveres tuzfal a szerver-VLAN elott, generalva ====
+! Beillesztes: enable (jelszo nelkul Enter) -> configure terminal -> bemasolas
+hostname NT-ASA
+enable password {{ g.enable_secret }}
+! gyari DHCP kikapcsolasa a belso oldalon
+no dhcpd enable inside
+no dhcpd address 192.168.1.5-192.168.1.36 inside
+interface {{ d.outside.name }}
+ nameif {{ d.outside.nameif }}
+ security-level {{ d.outside.level }}
+ ip address {{ d.outside.ip }} {{ d.outside.mask }}
+ no shutdown
+ exit
+interface {{ d.inside.name }}
+ nameif {{ d.inside.nameif }}
+ security-level {{ d.inside.level }}
+ ip address {{ d.inside.ip }} {{ d.inside.mask }}
+ no shutdown
+ exit
+! alapertelmezett ut a HSRP VIP fele
+route outside 0.0.0.0 0.0.0.0 {{ d.default_gw }}
+! ---- Csak az engedelyezett szolgaltatasok erhetok el kivulrol ----
+{% for s in d.servers %}{% for a in d.allow_to_servers %}access-list OUTSIDE-IN extended permit {{ a.proto }} any host {{ s }} eq {{ a.port }}
+{% endfor %}{% endfor %}access-list OUTSIDE-IN extended permit icmp any any
+access-group OUTSIDE-IN in interface outside
+! ---- ICMP valaszok visszaengedese (ping teszthez) ----
+class-map inspection_default
+ match default-inspection-traffic
+ exit
+policy-map global_policy
+ class inspection_default
+  inspect icmp
+  inspect dns
+  inspect http
+  exit
+service-policy global_policy global
+end
+write memory
