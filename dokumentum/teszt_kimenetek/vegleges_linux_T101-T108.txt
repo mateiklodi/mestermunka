@@ -1,0 +1,130 @@
+﻿NordTech T101–T108 – 2026-12-14 21:30:12 – VM-ek: DC01 CL01 LNX01 LNXCL01 – forraskod SHA256: 95238E855FB9FF95 (51 fájl)
+
+================ T101 Címtár (OpenLDAP) – LNXCL01-ről ================
+# 2026-12-14 21:35:18  (lnx01)
+    6
+PASS  legalább 6 felhasználó az LDAP-ban
+    
+PASS  kovacs.anna hitelesítése (ldapwhoami)
+
+================ T102 DHCP (Kea, split-scope .180–.199) ================
+# 2026-12-14 21:35:21  (lnx01)
+    active
+PASS  kea-dhcp4-server fut
+    
+PASS  a Kea tartománya 10.1.100.180–199
+    DISCOVER 1:
+    |     IP Offered: 10.1.100.180
+    |_    Server Identifier: 10.1.100.20
+PASS  DHCPOFFER a 10.1.100.20-tól (Kea; legfeljebb 6 DISCOVER az LNXCL01-ről)
+
+================ T103 DNS (BIND9) ================
+# 2026-12-14 21:35:23  (lnx01)
+    lnx01.nordtech.hu.
+    10.1.100.20
+PASS  www.nordtech.hu -> 10.1.100.20
+    10.1.100.10
+PASS  intranet.nordtech.local -> 10.1.100.10 (továbbítás a DC01-re)
+    lnx01.nordtech.hu.
+PASS  fordított keresés 10.1.100.20
+    185.125.190.21
+    185.125.190.20
+    185.125.190.29
+PASS  külső név (ubuntu.com) feloldása
+
+================ T104 HTTP/HTTPS (Apache) – LNXCL01-ről ================
+# 2026-12-14 21:35:24  (lnx01)
+    301 https://www.nordtech.hu/
+PASS  http -> 301 átirányítás https-re
+    <title>NordTech intranet</title>
+PASS  https -> 200 és NordTech oldal
+
+================ T105 Fájlmegosztás (Samba //10.1.100.20/kozos) – LNXCL01-ről ================
+# 2026-12-14 21:35:25  (lnx01)
+    putting file /tmp/t105.txt as \t105.txt (1,8 kb/s) (average 1,8 kb/s)
+      t105.txt                            A       15  Mon Dec 14 21:35:26 2026
+    
+    		25106692 blocks of size 1024. 11329132 blocks available
+PASS  feltöltés helyes jelszóval
+    session setup failed: NT_STATUS_LOGON_FAILURE
+PASS  rossz jelszó elutasítva
+
+================ T106 Nyomtatás (CUPS-PDF) – LNXCL01-ről; a PDF a beküldő felhasználó ~/PDF mappájába kerül (cups-pdf.conf: Out ${HOME}/PDF) ================
+# 2026-12-14 21:35:27  (lnx01)
+    printer PDF is idle.  enabled since 2026. dec. 13., vasárnap, 01:58:51 CET
+PASS  PDF nyomtató elérhető
+    request id is PDF-10 (1 file(s))
+    /home/rendszergazda/PDF/T106_1797280528-job_10.pdf
+PASS  nyomtatás -> PDF fájl készül
+
+================ T107 Automatikus mentés (cron + tar.gz + LDAP-export) ================
+# 2026-12-14 21:35:32  (lnx01)
+    0 2 * * * root /usr/local/sbin/nordtech_backup.sh
+PASS  cron-bejegyzés megvan
+    tar: A kezdő „/” eltávolítása a nevek elejéről
+    tar: A kezdő „/” eltávolítása a közvetlen linkek céljaiból
+PASS  mentő job RC 0
+    etc/ldap/
+    etc/ldap/ldap.conf
+    etc/ldap/schema/
+    etc/ldap/schema/java.ldif
+    etc/ldap/schema/namedobject.schema
+    etc/ldap/schema/misc.schema
+    etc/ldap/schema/dsee.ldif
+    etc/ldap/schema/inetorgperson.schema
+    etc/ldap/schema/corba.ldif
+    etc/ldap/schema/openldap.schema
+    etc/ldap/schema/README
+    etc/ldap/schema/dyngroup.schema
+    etc/ldap/schema/nis.ldif
+    etc/ldap/schema/pmi.schema
+    etc/ldap/schema/duaconf.schema
+    etc/ldap/schema/dyngroup.ldif
+    etc/ldap/schema/misc.ldif
+    etc/ldap/schema/msuser.ldif
+    etc/ldap/schema/cosine.schema
+    etc/ldap/schema/core.ldif
+    etc/ldap/schema/inetorgperson.ldif
+    etc/ldap/schema/nis.schema
+    etc/ldap/schema/duaconf.ldif
+    etc/ldap/schema/dsee.schema
+    etc/ldap/schema/java.schema
+PASS  a mai archívumban benne van az LDIF
+
+================ T108 Automatikus szoftvertelepítés (Ansible) – LNXCL01 ================
+# 2026-12-14 21:35:32  (lnx01)
+    htop: telepítve
+    curl: telepítve
+    ldap-utils: telepítve
+    smbclient: telepítve
+    cups-client: telepítve
+PASS  a csomagok fent vannak (htop curl ldap-utils smbclient cups-client)
+
+================ T109 Frissítési szabályzat – automatikus frissítés tiltva (LNX01, LNXCL01) ================
+# 2026-12-14 21:35:33  (lnx01)
+    apt-daily.timer: masked / inactive
+    apt-daily-upgrade.timer: masked / inactive
+PASS  LNX01: apt-daily / apt-daily-upgrade időzítő maszkolva és áll
+    APT::Periodic::Update-Package-Lists "0";
+    APT::Periodic::Unattended-Upgrade "0";
+PASS  LNX01: 20auto-upgrades = 0 (csomaglista és frissítés)
+    masked
+    masked
+    APT::Periodic::Update-Package-Lists "0";
+    APT::Periodic::Unattended-Upgrade "0";
+PASS  LNXCL01: időzítők maszkolva, 20auto-upgrades = 0
+
+================ Szolgáltatások (LNX01) ================
+# 2026-12-14 21:35:34  (lnx01)
+    active
+    active
+    active
+    active
+    active
+    active
+    active
+PASS  slapd kea named apache2 smbd cups ssh aktív
+
+OSSZESITES: minden teszt PASS
+
+KILEPESI KOD: 0

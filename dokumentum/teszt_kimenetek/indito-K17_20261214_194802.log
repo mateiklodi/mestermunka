@@ -1,0 +1,174 @@
+﻿2026-12-14 19:48:02  NordTech telepítő indító – profil: Kicsi, gyökér: D:\mestermunka-main\profil_munka, VM-ek: DC01-K17 LNX01-K17 CL01-K17 LNXCL01-K17, napló: D:\mestermunka-main\teszt_kimenetek\indito-K17_20261214_194802.log, konzol: D:\mestermunka-main\teszt_kimenetek\konzol-K17_20261214_194802.txt
+2026-12-14 19:48:02  FIGYELMEZTETÉS: az előző futás (indito-K17_20261214_194610.log, utolsó sor: 19:46:27) EREDMÉNY-sor nélkül szakadt meg (leállították vagy összeomlott)
+2026-12-14 19:48:02  INDUL  1. VM-ek létrehozása (00_vm_import) (várt: ~30 perc)
+2026-12-14 19:48:03  DC01-K17 már létezik – import kihagyva
+2026-12-14 19:48:03  CL01-K17 már létezik – import kihagyva
+2026-12-14 19:48:03  LNX01-K17 már létezik – import kihagyva
+2026-12-14 19:48:04  LNXCL01-K17 klón most kimarad (-KlonNelkul)
+2026-12-14 19:48:04  DC01-K17 fut – RAM/vCPU változatlan
+2026-12-14 19:48:04  CL01-K17 fut – RAM/vCPU változatlan
+2026-12-14 19:48:04  LNX01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 19:48:05  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 19:48:05  KÉSZ   1. VM-ek létrehozása (00_vm_import) – 2 s, OK minden VM megvolt
+2026-12-14 19:48:05  LNX01-K17 nem fut
+2026-12-14 19:48:05  INDUL  2. DC01-K17 indítása (A fázis: Windows-pár) (várt: ~3 perc)
+2026-12-14 19:48:25  DC01-K17 már fut és él
+2026-12-14 19:48:25  KÉSZ   2. DC01-K17 indítása (A fázis: Windows-pár) – 20 s, OK 
+2026-12-14 19:48:25  INDUL  3. DC01-K17 vendég-előkészítés (Guest Additions) (várt: ~20 perc)
+2026-12-14 19:48:40  KÉSZ   3. DC01-K17 vendég-előkészítés (Guest Additions) – 15 s, OK GA rendben (7.1.16)
+2026-12-14 19:48:40  INDUL  6. Szkriptek bemásolása: DC01-K17 (várt: ~5 perc)
+2026-12-14 19:49:06  KÉSZ   6. Szkriptek bemásolása: DC01-K17 – 26 s, OK windows + adatbazis
+2026-12-14 19:49:06  INDUL  8. Telepítés indítása: DC01-K17 00_telepites_mind (várt: ~2 perc)
+2026-12-14 19:49:27  KÉSZ   8. Telepítés indítása: DC01-K17 00_telepites_mind – 22 s, OK DC01-K17 00_telepites_mind elindult
+2026-12-14 19:49:27  INDUL  10. DC01-K17 00_telepites_mind befejezése (várt: ~60 perc)
+2026-12-14 19:51:14  KÉSZ   10. DC01-K17 00_telepites_mind befejezése – 107 s, OK KESZ
+2026-12-14 19:51:14  INDUL  11. CL01-K17 indítása, 07_cl01_join (várt: ~20 perc)
+2026-12-14 19:51:45  CL01-K17 fut, de nem válaszol (valószínűleg befagyott) – feloldás pause/resume-mal
+2026-12-14 19:52:38  FELOLDÁS CL01-K17 (Start-Vm: már futott, nem válaszolt, előtte: ÁLLT): 1. próba – halad (bizonyíték: D:\mestermunka-main\teszt_kimenetek\ELAKADAS_CL01-K17_195145_*)
+2026-12-14 19:53:02  FIGYELMEZTETÉS: CL01-K17 GA 7.2.6, a VirtualBox 7.1.16 – szándékosan nem igazítjuk (a visszaléptetés futó 32 bites vendégen lefagyaszt)
+2026-12-14 19:53:32  CL01-K17 : CL01-K17 leállítva (15 s)
+2026-12-14 19:53:32  CL01-K17 : pillanatkép 'join-elott' kész
+2026-12-14 19:53:39  CL01-K17 elindítva és fut (szabad RAM indítás előtt: 16871 MB, kell: 2048 MB)
+2026-12-14 19:54:41     ... várakozás: CL01-K17 guestcontrol (pillanatkép után) (61 / 1800 s)
+2026-12-14 19:56:42  CL01-K17 07_cl01_join kimenet (Rc=0):
+A gép (CL01) már tagja a(z) nordtech.local tartománynak.
+Nyomtató kész: NT-Nyomtato -> \\DC01\NT-Nyomtato
+
+NT_RC=0
+2026-12-14 19:57:37  KÉSZ   11. CL01-K17 indítása, 07_cl01_join – 383 s, OK CL01 a nordtech.local tagja
+2026-12-14 19:57:37  INDUL  12. CL01-K17 Chrome a GPO-ból, nyomtató (várt: ~15 perc)
+2026-12-14 19:58:46  CL01-K17 : 'join-elott' pillanatkép törölve
+2026-12-14 19:58:46  KÉSZ   12. CL01-K17 Chrome a GPO-ból, nyomtató – 69 s, OK chrome.exe megvan, NT-Nyomtato beállítva
+2026-12-14 19:58:46  INDUL  12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17) (várt: ~5 perc)
+2026-12-14 19:59:46     ... folyamatban: tesztek (Windows) (60 s)
+2026-12-14 20:00:48     ... folyamatban: tesztek (Windows) (122 s)
+2026-12-14 20:01:48     ... folyamatban: tesztek (Windows) (182 s)
+2026-12-14 20:02:49     ... folyamatban: tesztek (Windows) (243 s)
+2026-12-14 20:03:50     ... folyamatban: tesztek (Windows) (304 s)
+2026-12-14 20:04:26  02_tesztek (Windows) kimenete (kód: 0):
+El┼Ĺfelt├ętelek rendben (Windows): a VM-ek futnak, ├ęletjel OK, guestcontrol ├ęs SSH v├ílaszol.
+PASS  T101 legal├íbb 6 AD-felhaszn├íl├│ a NordTech OU-ban, csoporttags├íg
+PASS  T101 tartom├ínyi bel├ęp├ęs a CL01-en (kovacs.anna)
+PASS  T102 a CL01 DHCP-c├şme (split-scope: DC01 .100ÔÇô.179 vagy LNX01/Kea .180ÔÇô.199)
+PASS  T102 DHCP-hat├│k├Âr a DC01-en (akt├şv, .100ÔÇô.179)
+PASS  T103 DNS-felold├ís a CL01-r┼Ĺl (AD-z├│na, PTR, k├╝ls┼Ĺ n├ęv)
+ATHELYEZVE  T103 www.nordtech.hu felold├ísa a DC01 felt├ęteles tov├íbb├şt├│j├ín ├ít (az LNX01 BIND-je kell hozz├í) ÔÇô a kereszt-f├ízisban ellen┼Ĺrizve (a szerverekr┼Ĺl)
+PASS  T104 HTTP/HTTPS a CL01-r┼Ĺl (IIS intranet)
+ATHELYEZVE  T104 https://www.nordtech.hu/ 200 ├ęs http -> 301 (az LNX01 Apache-ja kell hozz├í) ÔÇô a kereszt-f├ízisban ellen┼Ĺrizve (a szerverekr┼Ĺl)
+PASS  T105 szabo.eva (P├ęnz├╝gy) ├şr a Penzugy ├ęs Kozos megoszt├ísba, visszaolvas├íssal
+PASS  T105 kovacs.anna (Iroda) a Penzugy-be nem ├şr, a Kozos-ba igen
+PASS  T106 nyomtat├ís az NT-Nyomtato-ra (port: \\DC01\NT-Nyomtato, kovacs.anna)
+PASS  T106 a feladat kinyomtatva: a jel├Âl┼Ĺ a DC01 .prn f├íjlj├íban, 307-es esem├ęny, ├╝res sor
+PASS  T107 Windows Server Backup: napi 21:00, c├ęl a MENTES k├Âtet
+PASS  T108 Chrome a GPO-b├│l a CL01-en
+PASS  T109 Friss├şt├ęsi szab├ílyzat: nincs automatikus Windows Update (DC01-K17, NoAutoUpdate = 1)
+PASS  T109 Friss├şt├ęsi szab├ílyzat: nincs automatikus Windows Update (CL01-K17, NoAutoUpdate = 1)
+Windows: OSSZESITES: minden teszt PASS (ATHELYEZVE a kereszt-f├ízisba: 2) -> D:\mestermunka-main\teszt_kimenetek\vegleges-K17_windows_T101-T108.txt
+EREDM├ëNY: minden teszt PASS (Windows-oldal)
+2026-12-14 20:04:26  KÉSZ   12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17) – 340 s, OK 14 PASS / 0 FAIL, ATHELYEZVE: 2 – vegleges-K17_windows_T101-T108.txt
+2026-12-14 20:04:26  INDUL  12/c. Windows-pár leállítása (várt: ~8 perc)
+2026-12-14 20:06:10     ... DC01-K17 leállás folyamatban, 61 s
+2026-12-14 20:07:10     ... DC01-K17 leállás folyamatban, 121 s
+2026-12-14 20:08:11     ... DC01-K17 leállás folyamatban, 182 s
+2026-12-14 20:09:11     ... DC01-K17 leállás folyamatban, 242 s
+2026-12-14 20:10:12     ... DC01-K17 leállás folyamatban, 303 s
+2026-12-14 20:10:53  KÉSZ   12/c. Windows-pár leállítása – 387 s, OK CL01-K17 leállítva (15 s), DC01-K17 leállítva (343 s) – szabad RAM: 19285 MB
+2026-12-14 20:10:53  INDUL  2/b. LNX01-K17 indítása (B fázis: Linux-pár) (várt: ~3 perc)
+2026-12-14 20:11:00  LNX01-K17 elindítva és fut (szabad RAM indítás előtt: 19327 MB, kell: 2048 MB)
+2026-12-14 20:11:00  KÉSZ   2/b. LNX01-K17 indítása (B fázis: Linux-pár) – 7 s, OK 
+2026-12-14 20:11:00  INDUL  4. LNX01-K17 vendég-előkészítés (SSH) (várt: ~15 perc)
+2026-12-14 20:11:05  LNX01-K17 : friss gép, még nincs SSH: rendszerindulás kivárása (legfeljebb 240 s, nem hiba), utána konzolos előkészítés
+2026-12-14 20:12:16     ... várakozás: LNX01-K17 SSH (indulás) (71 / 600 s)
+2026-12-14 20:13:17     ... várakozás: LNX01-K17 SSH (indulás) (132 / 600 s)
+2026-12-14 20:14:18     ... várakozás: LNX01-K17 SSH (indulás) (193 / 600 s)
+2026-12-14 20:15:18     ... várakozás: LNX01-K17 SSH (indulás) (253 / 600 s)
+2026-12-14 20:16:19     ... várakozás: LNX01-K17 SSH (indulás) (314 / 600 s)
+2026-12-14 20:17:20     ... várakozás: LNX01-K17 SSH (indulás) (375 / 600 s)
+2026-12-14 20:18:20     ... várakozás: LNX01-K17 SSH (indulás) (435 / 600 s)
+2026-12-14 20:19:21     ... várakozás: LNX01-K17 SSH (indulás) (496 / 600 s)
+2026-12-14 20:20:22     ... várakozás: LNX01-K17 SSH (indulás) (557 / 600 s)
+2026-12-14 20:21:07  LNX01-K17 : az SSH nem felel (friss gépen várt) – vendég-előkészítés következik
+2026-12-14 20:21:07  LNX01-K17 : SSH nem érhető el – openssh-server + kulcs telepítése a konzolon át
+2026-12-14 20:21:08  LNX01-K17 : ISO csatolva (IDE 1/0): D:\VMs\k17\tmp\nt_linux_boot.iso
+2026-12-14 20:21:08  LNX01-K17 : 1. próba – belépés a tty3-on
+2026-12-14 20:23:23  KÉSZ   4. LNX01-K17 vendég-előkészítés (SSH) – 743 s, OK SSH telepítve (1. próba)
+2026-12-14 20:23:23  INDUL  5. LNXCL01-K17 klón (ha hiányzik) (várt: ~10 perc)
+2026-12-14 20:23:32  DC01-K17 már létezik – import kihagyva
+2026-12-14 20:23:32  CL01-K17 már létezik – import kihagyva
+2026-12-14 20:23:32  LNX01-K17 már létezik – import kihagyva
+2026-12-14 20:23:33  CL01-K17 : paravirt szolgáltató = minimal
+2026-12-14 20:23:34  LNXCL01-K17 klón létrehozva
+2026-12-14 20:23:34  NT-NAT-K17 DHCP-szerver újraindítva a fix címek miatt (nem futott: VBoxManage.exe: error: Failed to restart the server
+VBoxManage.exe: error: not running
+VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component DHCPServerWrap, interface IDHCPServer, callee IUnknown)
+2026-12-14 20:23:34  DC01-K17 : 3072 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 20:23:34  CL01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 20:23:35  LNX01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 20:23:35  LNXCL01-K17 : 1024 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 20:23:35  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 20:23:41  LNX01-K17 elindítva és fut (szabad RAM indítás előtt: 18820 MB, kell: 2048 MB)
+2026-12-14 20:24:11  KÉSZ   5. LNXCL01-K17 klón (ha hiányzik) – 48 s, OK klón létrehozva
+2026-12-14 20:24:11  INDUL  7. Szkriptek bemásolása: LNX01-K17 (várt: ~3 perc)
+2026-12-14 20:24:17  KÉSZ   7. Szkriptek bemásolása: LNX01-K17 – 6 s, OK linux + adatbazis
+2026-12-14 20:24:17  INDUL  8/b. Telepítés indítása: LNX01-K17 00_mind.sh (várt: ~2 perc)
+2026-12-14 20:24:19  KÉSZ   8/b. Telepítés indítása: LNX01-K17 00_mind.sh – 2 s, OK mkdir -p /var/log/nordtech && n=$(cat /var/log/nordtech/allapot.txt 2>/dev/null | wc -l) && echo $n > /var/log/nordtech/indito_kezdet.txt && cd /home/rendszergazda/mestermunka-main/forraskod/linux && { nohup setsid bash 00_mind.sh > /var/log/nordtech/indito_00_mind.log 2>&1 < /dev/null & } && echo inditva 00_mind.sh elindult
+2026-12-14 20:24:19  INDUL  9. LNX01-K17 00_mind.sh befejezése (várt: ~20 perc)
+2026-12-14 20:25:35     ... várakozás: LNX01-K17 00_mind.sh (76 / 3600 s)
+2026-12-14 20:26:43     ... várakozás: LNX01-K17 00_mind.sh (144 / 3600 s)
+2026-12-14 20:27:52     ... várakozás: LNX01-K17 00_mind.sh (213 / 3600 s)
+2026-12-14 20:28:13  KÉSZ   9. LNX01-K17 00_mind.sh befejezése – 235 s, OK mind KESZ
+2026-12-14 20:28:13  INDUL  13. LNXCL01-K17 indítása, 00_kliens_lnxcl01.sh (várt: ~10 perc)
+2026-12-14 20:28:22  LNXCL01-K17 elindítva és fut (szabad RAM indítás előtt: 16639 MB, kell: 1536 MB)
+2026-12-14 20:28:57  LNXCL01-K17 : SSH már működik
+2026-12-14 20:29:10  HIBA   13. LNXCL01-K17 indítása, 00_kliens_lnxcl01.sh – 57 s: LNXCL01-K17 00_kliens_lnxcl01.sh – Rc=1: 2026-12-14 20:29:00  elakadás elleni háló beállítva (softlockup -> újraindulás) | 2026-12-14 20:29:01  gépnév: lnxcl01 | System.Management.Automation.RemoteException | ** (generate:1210): WARNING **: 20:29:02.678: Permissions for /etc/netplan/01-network-manager-all.yaml are too open. Netplan configuration should NOT be accessible by others. | System.Management.Automation.RemoteException | ** (process:1194): WARNING **: 20:29:04.627: Permissions for /etc/netplan/01-network-manager-all.yaml are too open. Netplan configuration should NOT be accessible by others. | System.Management.Automation.RemoteException | ** (process:1194): WARNING **: 20:29:05.586: Permissions for /etc/netplan/01-network-manager-all.yaml are too open. Netplan configuration should NOT be accessible by others. | System.Management.Automation.RemoteException | ** (process:1194): WARNING **: 20:29:05.586: Permissions for /etc/netplan/01-network-manager-all.yaml are too open. Netplan configuration should NOT be accessible by others. | 2026-12-14 20:29:08  HIBA: a 10.1.100.30 cím nem állt be (enp0s3)
+2026-12-14 20:29:10         hely: 896. sor: if ($r.Rc -ne 0) { throw (Get-HibaSzoveg "$LC 00_kliens_lnxcl01.sh" $r) }
+at <ScriptBlock>, D:\mestermunka-main\profil_munka\forraskod\virtualbox\01_telepites_indito.ps1: line 896
+at Invoke-Lepes, D:\mestermunka-main\profil_munka\forraskod\virtualbox\01_telepites_indito.ps1: line 157
+at <ScriptBlock>, D:\mestermunka-main\profil_munka\forraskod\virtualbox\01_telepites_indito.ps1: line 1018
+2026-12-14 20:29:10  Az automatikus frissítés tiltva MARAD (a futás hibával szakadt meg; félkész telepítésre ne induljon frissítés)
+2026-12-14 20:29:11  ZÁRÓ ÁLLAPOT: DC01-K17=poweroff, CL01-K17=poweroff, LNX01-K17=running, LNXCL01-K17=running; szabad RAM: 15111 MB
+2026-12-14 20:29:11  Naplóból kimaradt sorok (fájlzár): 0
+2026-12-14 20:29:11  FELOLDÁS összesen (valóban álló gép): 1 esemény, ebből utána haladt: 1
+2026-12-14 20:29:11  FELOLDÁS (pillanatkép) összesen (CL01-K17): 0
+2026-12-14 20:29:11  ÖSSZESÍTÉS
+
+Lepes                                                                   Ido   Eredmeny                                                                                                                                      
+-----                                                                   ---   --------                                                                                                                                      
+1. VM-ek létrehozása (00_vm_import)                                     2 s   OK minden VM megvolt                                                                                                                          
+2. DC01-K17 indítása (A fázis: Windows-pár)                             20 s  OK                                                                                                                                            
+3. DC01-K17 vendég-előkészítés (Guest Additions)                        15 s  OK GA rendben (7.1.16)                                                                                                                        
+6. Szkriptek bemásolása: DC01-K17                                       26 s  OK windows + adatbazis                                                                                                                        
+8. Telepítés indítása: DC01-K17 00_telepites_mind                       22 s  OK DC01-K17 00_telepites_mind elindult                                                                                                        
+10. DC01-K17 00_telepites_mind befejezése                               107 s OK KESZ                                                                                                                                       
+11. CL01-K17 indítása, 07_cl01_join                                     383 s OK CL01 a nordtech.local tagja                                                                                                                
+12. CL01-K17 Chrome a GPO-ból, nyomtató                                 69 s  OK chrome.exe megvan, NT-Nyomtato beállítva                                                                                                   
+12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17)                      340 s OK 14 PASS / 0 FAIL, ATHELYEZVE: 2 – vegleges-K17_windows_T101-T108.txt                                                                       
+12/c. Windows-pár leállítása                                            387 s OK CL01-K17 leállítva (15 s), DC01-K17 leállítva (343 s) – szabad RAM: 19285 MB                                                               
+2/b. LNX01-K17 indítása (B fázis: Linux-pár)                            7 s   OK                                                                                                                                            
+4. LNX01-K17 vendég-előkészítés (SSH)                                   743 s OK SSH telepítve (1. próba)                                                                                                                   
+5. LNXCL01-K17 klón (ha hiányzik)                                       48 s  OK klón létrehozva                                                                                                                            
+7. Szkriptek bemásolása: LNX01-K17                                      6 s   OK linux + adatbazis                                                                                                                          
+8/b. Telepítés indítása: LNX01-K17 00_mind.sh                           2 s   OK mkdir -p /var/log/nordtech && n=$(cat /var/log/nordtech/allapot.txt 2>/dev/null | wc -l) && echo $n > /var/log/nordtech/indito_kezdet.txt &
+                                                                              & cd /home/rendszergazda/mestermunka-main/forraskod/linux && { nohup setsid bash 00_mind.sh > /var/log/nordtech/indito_00_mind.log 2>&1 < /dev
+                                                                              /null & } && echo inditva 00_mind.sh elindult                                                                                                 
+9. LNX01-K17 00_mind.sh befejezése                                      235 s OK mind KESZ                                                                                                                                  
+13. LNXCL01-K17 indítása, 00_kliens_lnxcl01.sh                          57 s  HIBA: LNXCL01-K17 00_kliens_lnxcl01.sh – Rc=1: 2026-12-14 20:29:00  elakadás elleni háló beállítva (softlockup -> újraindulás) | 2026-12-14 20
+                                                                              :29:01  gépnév: lnxcl01 | System.Management.Automation.RemoteException | ** (generate:1210): WARNING **: 20:29:02.678: Permissions for /etc/ne
+                                                                              tplan/01-network-manager-all.yaml are too open. Netplan configuration should NOT be accessible by others. | System.Management.Automation.Remot
+                                                                              eException | ** (process:1194): WARNING **: 20:29:04.627: Permissions for /etc/netplan/01-network-manager-all.yaml are too open. Netplan confi
+                                                                              guration should NOT be accessible by others. | System.Management.Automation.RemoteException | ** (process:1194): WARNING **: 20:29:05.586: Per
+                                                                              missions for /etc/netplan/01-network-manager-all.yaml are too open. Netplan configuration should NOT be accessible by others. | System.Managem
+                                                                              ent.Automation.RemoteException | ** (process:1194): WARNING **: 20:29:05.586: Permissions for /etc/netplan/01-network-manager-all.yaml are too
+                                                                               open. Netplan configuration should NOT be accessible by others. | 2026-12-14 20:29:08  HIBA: a 10.1.100.30 cím nem állt be (enp0s3)          
+14. Ansible (LNX01-K17 -> LNXCL01-K17)                                  -     KIMARADT                                                                                                                                      
+15. Tesztek: Linux-oldal (LNX01-K17 + LNXCL01-K17)                      -     KIMARADT                                                                                                                                      
+15/b. LNXCL01-K17 mentett állapotba                                     -     KIMARADT                                                                                                                                      
+15/c. Kereszt-fázis: DC01-K17 visszatöltése (LNX01-K17 fut)             -     KIMARADT                                                                                                                                      
+15/d. Tesztek: kereszt-ellenőrzés a szerverekről (DC01-K17 + LNX01-K17) -     KIMARADT                                                                                                                                      
+16. Automatikus frissítés visszaengedése (Linux + Windows)              -     KIMARADT                                                                                                                                      
+
+
+
+2026-12-14 20:29:11  EREDMÉNY: HIBA (részletek fent)

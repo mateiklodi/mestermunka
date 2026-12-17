@@ -1,0 +1,23 @@
+﻿2026-12-14 19:36:41  NordTech telepítő indító – profil: Kicsi, gyökér: D:\mestermunka-main\profil_munka, VM-ek: DC01-K17 LNX01-K17 CL01-K17 LNXCL01-K17, napló: D:\mestermunka-main\teszt_kimenetek\indito-K17_20261214_193641.log, konzol: D:\mestermunka-main\teszt_kimenetek\konzol-K17_20261214_193641.txt
+2026-12-14 19:36:41  INDUL  1. VM-ek létrehozása (00_vm_import) (várt: ~30 perc)
+2026-12-14 19:36:42  DC01-K17 már létezik – import kihagyva
+2026-12-14 19:36:42  CL01-K17 már létezik – import kihagyva
+2026-12-14 19:36:42  LNX01-K17 már létezik – import kihagyva
+2026-12-14 19:36:43  LNXCL01-K17 klón most kimarad (-KlonNelkul)
+2026-12-14 19:36:43  DC01-K17 fut – RAM/vCPU változatlan
+2026-12-14 19:36:43  CL01-K17 fut – RAM/vCPU változatlan
+2026-12-14 19:36:44  LNX01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 19:36:44  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 19:36:44  KÉSZ   1. VM-ek létrehozása (00_vm_import) – 2 s, OK minden VM megvolt
+2026-12-14 19:36:44  LNX01-K17 nem fut
+2026-12-14 19:36:44  INDUL  2. DC01-K17 indítása (A fázis: Windows-pár) (várt: ~3 perc)
+2026-12-14 19:36:44  KÉSZ   2. DC01-K17 indítása (A fázis: Windows-pár) – 0 s, OK 
+2026-12-14 19:36:44  INDUL  3. DC01-K17 vendég-előkészítés (Guest Additions) (várt: ~20 perc)
+2026-12-14 19:37:45     ... várakozás: DC01-K17 guestcontrol (indulás) (61 / 900 s)
+2026-12-14 19:39:07     ... várakozás: DC01-K17 guestcontrol (indulás) (143 / 900 s)
+2026-12-14 19:40:28     ... várakozás: DC01-K17 guestcontrol (indulás) (224 / 900 s)
+2026-12-14 19:41:49     ... várakozás: DC01-K17 guestcontrol (indulás) (304 / 900 s)
+2026-12-14 19:44:23  FELOLDÁS DC01-K17 (DC01-K17 guestcontrol (indulás), előtte: ÁLLT): 1. próba – nem halad (bizonyíték: D:\mestermunka-main\teszt_kimenetek\ELAKADAS_DC01-K17_194319_*)
+2026-12-14 19:44:56  FELOLDÁS DC01-K17 (DC01-K17 guestcontrol (indulás), előtte: ÁLLT): 2. próba – nem halad (bizonyíték: D:\mestermunka-main\teszt_kimenetek\ELAKADAS_DC01-K17_194319_*)
+2026-12-14 19:45:28  FELOLDÁS DC01-K17 (DC01-K17 guestcontrol (indulás), előtte: ÁLLT): 3. próba – nem halad (bizonyíték: D:\mestermunka-main\teszt_kimenetek\ELAKADAS_DC01-K17_194319_*)

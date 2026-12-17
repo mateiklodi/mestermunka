@@ -1,0 +1,191 @@
+﻿2026-12-14 20:31:21  NordTech telepítő indító – profil: Kicsi, gyökér: D:\mestermunka-main\profil_munka, VM-ek: DC01-K17 LNX01-K17 CL01-K17 LNXCL01-K17, napló: D:\mestermunka-main\teszt_kimenetek\indito-K17_20261214_203121.log, konzol: D:\mestermunka-main\teszt_kimenetek\konzol-K17_20261214_203120.txt
+2026-12-14 20:31:21  INDUL  1. VM-ek létrehozása (00_vm_import) (várt: ~30 perc)
+2026-12-14 20:31:22  DC01-K17 már létezik – import kihagyva
+2026-12-14 20:31:22  CL01-K17 már létezik – import kihagyva
+2026-12-14 20:31:22  LNX01-K17 már létezik – import kihagyva
+2026-12-14 20:31:22  CL01-K17 : paravirt szolgáltató = minimal
+2026-12-14 20:31:23  NT-NAT-K17 DHCP-szerver újraindítva a fix címek miatt
+2026-12-14 20:31:23  DC01-K17 : 3072 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 20:31:23  CL01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 20:31:23  LNX01-K17 fut – RAM/vCPU változatlan
+2026-12-14 20:31:23  LNXCL01-K17 fut – RAM/vCPU változatlan
+2026-12-14 20:31:23  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 20:31:23  KÉSZ   1. VM-ek létrehozása (00_vm_import) – 3 s, OK minden VM megvolt
+2026-12-14 20:31:29  LNX01-K17 mentve
+2026-12-14 20:31:33  LNXCL01-K17 mentve
+2026-12-14 20:31:33  INDUL  2. DC01-K17 indítása (A fázis: Windows-pár) (várt: ~3 perc)
+2026-12-14 20:31:40  DC01-K17 elindítva és fut (szabad RAM indítás előtt: 17455 MB, kell: 3584 MB)
+2026-12-14 20:31:40  KÉSZ   2. DC01-K17 indítása (A fázis: Windows-pár) – 7 s, OK 
+2026-12-14 20:31:40  INDUL  3. DC01-K17 vendég-előkészítés (Guest Additions) (várt: ~20 perc)
+2026-12-14 20:31:40  DC01-K17 : a Guest Additions korábban már jelentkezett (VBox.log) – csak az indulást várjuk
+2026-12-14 20:33:09  KÉSZ   3. DC01-K17 vendég-előkészítés (Guest Additions) – 90 s, OK GA rendben (7.1.16)
+2026-12-14 20:33:09  INDUL  6. Szkriptek bemásolása: DC01-K17 (várt: ~5 perc)
+2026-12-14 20:33:25  KÉSZ   6. Szkriptek bemásolása: DC01-K17 – 15 s, OK windows + adatbazis
+2026-12-14 20:33:25  INDUL  8. Telepítés indítása: DC01-K17 00_telepites_mind (várt: ~2 perc)
+2026-12-14 20:33:33  KÉSZ   8. Telepítés indítása: DC01-K17 00_telepites_mind – 8 s, OK DC01-K17 00_telepites_mind elindult
+2026-12-14 20:33:33  INDUL  10. DC01-K17 00_telepites_mind befejezése (várt: ~60 perc)
+2026-12-14 20:34:46  KÉSZ   10. DC01-K17 00_telepites_mind befejezése – 73 s, OK KESZ
+2026-12-14 20:34:46  INDUL  11. CL01-K17 indítása, 07_cl01_join (várt: ~20 perc)
+2026-12-14 20:34:53  CL01-K17 elindítva és fut (szabad RAM indítás előtt: 14114 MB, kell: 2048 MB)
+2026-12-14 20:37:04  FIGYELMEZTETÉS: CL01-K17 GA 7.2.6, a VirtualBox 7.1.16 – szándékosan nem igazítjuk (a visszaléptetés futó 32 bites vendégen lefagyaszt)
+2026-12-14 20:37:26  CL01-K17 : CL01-K17 leállítva (5 s)
+2026-12-14 20:37:27  CL01-K17 : pillanatkép 'join-elott' kész
+2026-12-14 20:37:33  CL01-K17 elindítva és fut (szabad RAM indítás előtt: 13802 MB, kell: 2048 MB)
+2026-12-14 20:40:31  CL01-K17 07_cl01_join kimenet (Rc=0):
+A gép (CL01) már tagja a(z) nordtech.local tartománynak.
+Nyomtató kész: NT-Nyomtato -> \\DC01\NT-Nyomtato
+
+NT_RC=0
+2026-12-14 20:41:12  KÉSZ   11. CL01-K17 indítása, 07_cl01_join – 386 s, OK CL01 a nordtech.local tagja
+2026-12-14 20:41:12  INDUL  12. CL01-K17 Chrome a GPO-ból, nyomtató (várt: ~15 perc)
+2026-12-14 20:42:09  CL01-K17 : 'join-elott' pillanatkép törölve
+2026-12-14 20:42:09  KÉSZ   12. CL01-K17 Chrome a GPO-ból, nyomtató – 57 s, OK chrome.exe megvan, NT-Nyomtato beállítva
+2026-12-14 20:42:09  INDUL  12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17) (várt: ~5 perc)
+2026-12-14 20:43:09     ... folyamatban: tesztek (Windows) (60 s)
+2026-12-14 20:44:10     ... folyamatban: tesztek (Windows) (121 s)
+2026-12-14 20:45:11     ... folyamatban: tesztek (Windows) (181 s)
+2026-12-14 20:46:11     ... folyamatban: tesztek (Windows) (242 s)
+2026-12-14 20:47:12     ... folyamatban: tesztek (Windows) (303 s)
+2026-12-14 20:47:29  02_tesztek (Windows) kimenete (kód: 0):
+El┼Ĺfelt├ętelek rendben (Windows): a VM-ek futnak, ├ęletjel OK, guestcontrol ├ęs SSH v├ílaszol.
+PASS  T101 legal├íbb 6 AD-felhaszn├íl├│ a NordTech OU-ban, csoporttags├íg
+PASS  T101 tartom├ínyi bel├ęp├ęs a CL01-en (kovacs.anna)
+PASS  T102 a CL01 DHCP-c├şme (split-scope: DC01 .100ÔÇô.179 vagy LNX01/Kea .180ÔÇô.199)
+PASS  T102 DHCP-hat├│k├Âr a DC01-en (akt├şv, .100ÔÇô.179)
+PASS  T103 DNS-felold├ís a CL01-r┼Ĺl (AD-z├│na, PTR, k├╝ls┼Ĺ n├ęv)
+ATHELYEZVE  T103 www.nordtech.hu felold├ísa a DC01 felt├ęteles tov├íbb├şt├│j├ín ├ít (az LNX01 BIND-je kell hozz├í) ÔÇô a kereszt-f├ízisban ellen┼Ĺrizve (a szerverekr┼Ĺl)
+PASS  T104 HTTP/HTTPS a CL01-r┼Ĺl (IIS intranet)
+ATHELYEZVE  T104 https://www.nordtech.hu/ 200 ├ęs http -> 301 (az LNX01 Apache-ja kell hozz├í) ÔÇô a kereszt-f├ízisban ellen┼Ĺrizve (a szerverekr┼Ĺl)
+PASS  T105 szabo.eva (P├ęnz├╝gy) ├şr a Penzugy ├ęs Kozos megoszt├ísba, visszaolvas├íssal
+PASS  T105 kovacs.anna (Iroda) a Penzugy-be nem ├şr, a Kozos-ba igen
+PASS  T106 nyomtat├ís az NT-Nyomtato-ra (port: \\DC01\NT-Nyomtato, kovacs.anna)
+PASS  T106 a feladat kinyomtatva: a jel├Âl┼Ĺ a DC01 .prn f├íjlj├íban, 307-es esem├ęny, ├╝res sor
+PASS  T107 Windows Server Backup: napi 21:00, c├ęl a MENTES k├Âtet
+PASS  T108 Chrome a GPO-b├│l a CL01-en
+PASS  T109 Friss├şt├ęsi szab├ílyzat: nincs automatikus Windows Update (DC01-K17, NoAutoUpdate = 1)
+PASS  T109 Friss├şt├ęsi szab├ílyzat: nincs automatikus Windows Update (CL01-K17, NoAutoUpdate = 1)
+Windows: OSSZESITES: minden teszt PASS (ATHELYEZVE a kereszt-f├ízisba: 2) -> D:\mestermunka-main\teszt_kimenetek\vegleges-K17_windows_T101-T108.txt
+EREDM├ëNY: minden teszt PASS (Windows-oldal)
+2026-12-14 20:47:29  KÉSZ   12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17) – 320 s, OK 14 PASS / 0 FAIL, ATHELYEZVE: 2 – vegleges-K17_windows_T101-T108.txt
+2026-12-14 20:47:29  INDUL  12/c. Windows-pár leállítása (várt: ~8 perc)
+2026-12-14 20:48:55  KÉSZ   12/c. Windows-pár leállítása – 86 s, OK CL01-K17 leállítva (20 s), DC01-K17 leállítva (10 s) – szabad RAM: 19033 MB
+2026-12-14 20:48:55  INDUL  2/b. LNX01-K17 indítása (B fázis: Linux-pár) (várt: ~3 perc)
+2026-12-14 20:49:06  LNX01-K17 elindítva és fut (szabad RAM indítás előtt: 19036 MB, kell: 2048 MB)
+2026-12-14 20:49:14  LNX01-K17 : óra a gazdagéphez igazítva (2026-12-14 20:49:13)
+2026-12-14 20:49:14  KÉSZ   2/b. LNX01-K17 indítása (B fázis: Linux-pár) – 19 s, OK 
+2026-12-14 20:49:14  INDUL  4. LNX01-K17 vendég-előkészítés (SSH) (várt: ~15 perc)
+2026-12-14 20:49:20  KÉSZ   4. LNX01-K17 vendég-előkészítés (SSH) – 6 s, OK SSH már működik
+2026-12-14 20:49:20  INDUL  5. LNXCL01-K17 klón (ha hiányzik) (várt: ~10 perc)
+2026-12-14 20:49:20  KÉSZ   5. LNXCL01-K17 klón (ha hiányzik) – 0 s, OK megvolt
+2026-12-14 20:49:20  INDUL  7. Szkriptek bemásolása: LNX01-K17 (várt: ~3 perc)
+2026-12-14 20:49:23  KÉSZ   7. Szkriptek bemásolása: LNX01-K17 – 3 s, OK linux + adatbazis
+2026-12-14 20:49:23  INDUL  8/b. Telepítés indítása: LNX01-K17 00_mind.sh (várt: ~2 perc)
+2026-12-14 20:49:24  KÉSZ   8/b. Telepítés indítása: LNX01-K17 00_mind.sh – 1 s, OK mkdir -p /var/log/nordtech && n=$(cat /var/log/nordtech/allapot.txt 2>/dev/null | wc -l) && echo $n > /var/log/nordtech/indito_kezdet.txt && cd /home/rendszergazda/mestermunka-main/forraskod/linux && { nohup setsid bash 00_mind.sh > /var/log/nordtech/indito_00_mind.log 2>&1 < /dev/null & } && echo inditva 00_mind.sh elindult
+2026-12-14 20:49:24  INDUL  9. LNX01-K17 00_mind.sh befejezése (várt: ~20 perc)
+2026-12-14 20:50:37     ... várakozás: LNX01-K17 00_mind.sh (73 / 3600 s)
+2026-12-14 20:50:58  KÉSZ   9. LNX01-K17 00_mind.sh befejezése – 94 s, OK mind KESZ
+2026-12-14 20:50:58  INDUL  13. LNXCL01-K17 indítása, 00_kliens_lnxcl01.sh (várt: ~10 perc)
+2026-12-14 20:51:07  LNXCL01-K17 elindítva és fut (szabad RAM indítás előtt: 17348 MB, kell: 1536 MB)
+2026-12-14 20:51:16  LNXCL01-K17 : SSH már működik
+2026-12-14 20:51:18  LNXCL01-K17 : óra a gazdagéphez igazítva (2026-12-14 20:51:16)
+2026-12-14 20:51:54  KÉSZ   13. LNXCL01-K17 indítása, 00_kliens_lnxcl01.sh – 55 s, OK 2026-12-14 20:51:55  KÉSZ: lnxcl01 (10.1.100.30), SSH fut. Következő: az LNX01-en  bash ansible/futtatas.sh
+2026-12-14 20:51:54  INDUL  14. Ansible (LNX01-K17 -> LNXCL01-K17) (várt: ~5 perc)
+2026-12-14 20:54:31  KÉSZ   14. Ansible (LNX01-K17 -> LNXCL01-K17) – 157 s, OK lnxcl01                    : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+2026-12-14 20:54:31  INDUL  15. Tesztek: Linux-oldal (LNX01-K17 + LNXCL01-K17) (várt: ~15 perc)
+2026-12-14 20:54:51  02_tesztek (Linux) kimenete (kód: 0):
+El┼Ĺfelt├ętelek rendben (Linux): a VM-ek futnak, ├ęletjel OK, guestcontrol ├ęs SSH v├ílaszol.
+PASS  legal├íbb 6 felhaszn├íl├│ az LDAP-ban
+PASS  kovacs.anna hiteles├şt├ęse (ldapwhoami)
+PASS  kea-dhcp4-server fut
+PASS  a Kea tartom├ínya 10.1.100.180ÔÇô199
+PASS  DHCPOFFER a 10.1.100.20-t├│l (Kea; legfeljebb 6 DISCOVER az LNXCL01-r┼Ĺl)
+PASS  www.nordtech.hu -> 10.1.100.20
+ATHELYEZVE  T103 intranet.nordtech.local -> 10.1.100.10 (tov├íbb├şt├ís a DC01-re) ÔÇô a kereszt-f├ízisban ellen┼Ĺrizve (a szerverekr┼Ĺl)
+PASS  ford├ştott keres├ęs 10.1.100.20
+PASS  k├╝ls┼Ĺ n├ęv (ubuntu.com) felold├ísa
+PASS  http -> 301 ├ítir├íny├şt├ís https-re
+PASS  https -> 200 ├ęs NordTech oldal
+PASS  felt├Âlt├ęs helyes jelsz├│val
+PASS  rossz jelsz├│ elutas├ştva
+PASS  PDF nyomtat├│ el├ęrhet┼Ĺ
+PASS  nyomtat├ís -> PDF f├íjl k├ęsz├╝l
+PASS  cron-bejegyz├ęs megvan
+PASS  ment┼Ĺ job RC 0
+PASS  a mai arch├şvumban benne van az LDIF
+PASS  a csomagok fent vannak (htop curl ldap-utils smbclient cups-client)
+PASS  LNX01: apt-daily / apt-daily-upgrade id┼Ĺz├şt┼Ĺ maszkolva ├ęs ├íll
+PASS  LNX01: 20auto-upgrades = 0 (csomaglista ├ęs friss├şt├ęs)
+PASS  LNXCL01: id┼Ĺz├şt┼Ĺk maszkolva, 20auto-upgrades = 0
+PASS  slapd kea named apache2 smbd cups ssh akt├şv
+OSSZESITES: minden teszt PASS (ATHELYEZVE a kereszt-f├ízisba: 1)
+Linux: RC 0 -> D:\mestermunka-main\teszt_kimenetek\vegleges-K17_linux_T101-T108.txt
+EREDM├ëNY: minden teszt PASS (Linux-oldal)
+2026-12-14 20:54:51  KÉSZ   15. Tesztek: Linux-oldal (LNX01-K17 + LNXCL01-K17) – 20 s, OK 22 PASS / 0 FAIL, ATHELYEZVE: 1 – vegleges-K17_linux_T101-T108.txt
+2026-12-14 20:54:51  INDUL  15/b. LNXCL01-K17 mentett állapotba (várt: ~2 perc)
+2026-12-14 20:54:55  KÉSZ   15/b. LNXCL01-K17 mentett állapotba – 5 s, OK LNXCL01-K17 mentve – szabad RAM: 16692 MB
+2026-12-14 20:54:55  INDUL  15/c. Kereszt-fázis: DC01-K17 visszatöltése (LNX01-K17 fut) (várt: ~5 perc)
+2026-12-14 20:55:02  DC01-K17 elindítva és fut (szabad RAM indítás előtt: 16680 MB, kell: 3584 MB)
+2026-12-14 20:56:56  KÉSZ   15/c. Kereszt-fázis: DC01-K17 visszatöltése (LNX01-K17 fut) – 121 s, OK DC01-K17 órája rendben (eltérés: 4 s)
+2026-12-14 20:56:56  INDUL  15/d. Tesztek: kereszt-ellenőrzés a szerverekről (DC01-K17 + LNX01-K17) (várt: ~5 perc)
+2026-12-14 20:57:38  02_tesztek (Kereszt) kimenete (kód: 0):
+El┼Ĺfelt├ętelek rendben (Kereszt): a VM-ek futnak, ├ęletjel OK, guestcontrol ├ęs SSH v├ílaszol.
+PASS  T103 DC01: www.nordtech.hu felold├ísa a felt├ęteles tov├íbb├şt├│n ├ít (-> LNX01 BIND)
+PASS  T104 DC01: https://www.nordtech.hu/ 200 ├ęs http -> 301 (LNX01 Apache)
+PASS  T103 LNX01: intranet.nordtech.local -> 10.1.100.10 (BIND tov├íbb├şt├ís a DC01-re)
+PASS  T104 LNX01: https://intranet.nordtech.local/ 200 (DC01 IIS)
+PASS  T102 DHCP split-scope: a DC01 ├ęs a Kea hat├│k├Âre is akt├şv, a tartom├ínyok nem fednek ├ít
+Kereszt: OSSZESITES: minden teszt PASS -> D:\mestermunka-main\teszt_kimenetek\vegleges-K17_kereszt_T101-T108.txt
+EREDM├ëNY: minden teszt PASS (kereszt-f├ízis)
+2026-12-14 20:57:38  KÉSZ   15/d. Tesztek: kereszt-ellenőrzés a szerverekről (DC01-K17 + LNX01-K17) – 42 s, OK 5 PASS / 0 FAIL (kereszt) – összesen: 41 PASS / 0 FAIL, áthelyezve: 3 (a kereszt-fázis pótolta) – vegleges-K17_kereszt_T101-T108.txt
+2026-12-14 20:57:38  INDUL  16. Automatikus frissítés visszaengedése (Linux + Windows) (várt: ~3 perc)
+2026-12-14 20:58:03  CL01-K17 elindítva és fut (szabad RAM indítás előtt: 15062 MB, kell: 2048 MB)
+2026-12-14 20:59:04     ... várakozás: CL01-K17 guestcontrol (visszatöltés után) (61 / 1500 s)
+2026-12-14 21:00:10  CL01-K17 órája rendben (eltérés: 4 s)
+2026-12-14 21:02:28     ... folyamatban: 16. Automatikus frissítés visszaengedése (Linux + Windows) – DC01-K17 guestcontrol run (60 / 240 s)
+2026-12-14 21:04:24     ... DC01-K17 leállás folyamatban, 61 s
+2026-12-14 21:05:20  LNX01-K17 elindítva és fut (szabad RAM indítás előtt: 17245 MB, kell: 2048 MB)
+2026-12-14 21:05:28  LNX01-K17 : óra a gazdagéphez igazítva (2026-12-14 21:05:27)
+2026-12-14 21:05:33  LNX01-K17 : FRISSITES_OK lnx01: apt-daily-upgrade.timer enabled/active, 20auto-upgrades = 1
+2026-12-14 21:05:42  LNXCL01-K17 elindítva és fut (szabad RAM indítás előtt: 15603 MB, kell: 1536 MB)
+2026-12-14 21:05:51  LNXCL01-K17 : óra a gazdagéphez igazítva (2026-12-14 21:05:49)
+2026-12-14 21:05:56  LNXCL01-K17 : FRISSITES_OK lnxcl01: apt-daily-upgrade.timer enabled/active, 20auto-upgrades = 1
+2026-12-14 21:06:05  KÉSZ   16. Automatikus frissítés visszaengedése (Linux + Windows) – 507 s, OK DC01 + GPO OK, LNX01-K17 mentve, CL01 OK (gpupdate), CL01-K17 leállítva (15 s), DC01-K17 leállítva (106 s), LNX01-K17 OK, LNXCL01-K17 OK, LNX01-K17 mentve, LNXCL01-K17 mentve – LASSÚ (a várt idő kétszerese felett)
+2026-12-14 21:06:06  ZÁRÓ ÁLLAPOT: DC01-K17=poweroff, CL01-K17=poweroff, LNX01-K17=saved, LNXCL01-K17=saved; szabad RAM: 16349 MB
+2026-12-14 21:06:06  Naplóból kimaradt sorok (fájlzár): 0
+2026-12-14 21:06:06  FELOLDÁS összesen (valóban álló gép): 0 esemény, ebből utána haladt: 0
+2026-12-14 21:06:06  FELOLDÁS (pillanatkép) összesen (CL01-K17): 0
+2026-12-14 21:06:06  ÖSSZESÍTÉS
+
+Lepes                                                                   Ido   Eredmeny                                                                                                                                      
+-----                                                                   ---   --------                                                                                                                                      
+1. VM-ek létrehozása (00_vm_import)                                     3 s   OK minden VM megvolt                                                                                                                          
+2. DC01-K17 indítása (A fázis: Windows-pár)                             7 s   OK                                                                                                                                            
+3. DC01-K17 vendég-előkészítés (Guest Additions)                        90 s  OK GA rendben (7.1.16)                                                                                                                        
+6. Szkriptek bemásolása: DC01-K17                                       15 s  OK windows + adatbazis                                                                                                                        
+8. Telepítés indítása: DC01-K17 00_telepites_mind                       8 s   OK DC01-K17 00_telepites_mind elindult                                                                                                        
+10. DC01-K17 00_telepites_mind befejezése                               73 s  OK KESZ                                                                                                                                       
+11. CL01-K17 indítása, 07_cl01_join                                     386 s OK CL01 a nordtech.local tagja                                                                                                                
+12. CL01-K17 Chrome a GPO-ból, nyomtató                                 57 s  OK chrome.exe megvan, NT-Nyomtato beállítva                                                                                                   
+12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17)                      320 s OK 14 PASS / 0 FAIL, ATHELYEZVE: 2 – vegleges-K17_windows_T101-T108.txt                                                                       
+12/c. Windows-pár leállítása                                            86 s  OK CL01-K17 leállítva (20 s), DC01-K17 leállítva (10 s) – szabad RAM: 19033 MB                                                                
+2/b. LNX01-K17 indítása (B fázis: Linux-pár)                            19 s  OK                                                                                                                                            
+4. LNX01-K17 vendég-előkészítés (SSH)                                   6 s   OK SSH már működik                                                                                                                            
+5. LNXCL01-K17 klón (ha hiányzik)                                       0 s   OK megvolt                                                                                                                                    
+7. Szkriptek bemásolása: LNX01-K17                                      3 s   OK linux + adatbazis                                                                                                                          
+8/b. Telepítés indítása: LNX01-K17 00_mind.sh                           1 s   OK mkdir -p /var/log/nordtech && n=$(cat /var/log/nordtech/allapot.txt 2>/dev/null | wc -l) && echo $n > /var/log/nordtech/indito_kezdet.txt &
+                                                                              & cd /home/rendszergazda/mestermunka-main/forraskod/linux && { nohup setsid bash 00_mind.sh > /var/log/nordtech/indito_00_mind.log 2>&1 < /dev
+                                                                              /null & } && echo inditva 00_mind.sh elindult                                                                                                 
+9. LNX01-K17 00_mind.sh befejezése                                      94 s  OK mind KESZ                                                                                                                                  
+13. LNXCL01-K17 indítása, 00_kliens_lnxcl01.sh                          55 s  OK 2026-12-14 20:51:55  KÉSZ: lnxcl01 (10.1.100.30), SSH fut. Következő: az LNX01-en  bash ansible/futtatas.sh                                
+14. Ansible (LNX01-K17 -> LNXCL01-K17)                                  157 s OK lnxcl01                    : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0                         
+15. Tesztek: Linux-oldal (LNX01-K17 + LNXCL01-K17)                      20 s  OK 22 PASS / 0 FAIL, ATHELYEZVE: 1 – vegleges-K17_linux_T101-T108.txt                                                                         
+15/b. LNXCL01-K17 mentett állapotba                                     5 s   OK LNXCL01-K17 mentve – szabad RAM: 16692 MB                                                                                                  
+15/c. Kereszt-fázis: DC01-K17 visszatöltése (LNX01-K17 fut)             121 s OK DC01-K17 órája rendben (eltérés: 4 s)                                                                                                      
+15/d. Tesztek: kereszt-ellenőrzés a szerverekről (DC01-K17 + LNX01-K17) 42 s  OK 5 PASS / 0 FAIL (kereszt) – összesen: 41 PASS / 0 FAIL, áthelyezve: 3 (a kereszt-fázis pótolta) – vegleges-K17_kereszt_T101-T108.txt       
+16. Automatikus frissítés visszaengedése (Linux + Windows)              507 s OK DC01 + GPO OK, LNX01-K17 mentve, CL01 OK (gpupdate), CL01-K17 leállítva (15 s), DC01-K17 leállítva (106 s), LNX01-K17 OK, LNXCL01-K17 OK, L
+                                                                              NX01-K17 mentve, LNXCL01-K17 mentve – LASSÚ (a várt idő kétszerese felett)                                                                    
+
+
+
+2026-12-14 21:06:06  EREDMÉNY: minden lépés OK

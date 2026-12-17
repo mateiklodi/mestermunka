@@ -1,0 +1,9 @@
+﻿VirtualBox: 7.1.6r167084 (C:\Program Files\Oracle\VirtualBox\VBoxManage.exe)
+Szabad hely a D:: 321 GB (kell: 80 GB)
+RAM: 32 GB fizikai, 6 GB szabad (a VM-ek együtt: 15 GB)
+Logikai magok: 12
+Hyper-V / hipervizor jelen: True (ha igen, a VirtualBox lassabb NEM módban fut, de működik)
+FIGYELMEZTETÉS: most csak 6 GB szabad RAM van (a VM-ek együtt 15 GB-ot kérnek): zárj be más programokat, különben lassú lesz / lapozni fog
+ELŐFELTÉTEL HIBA: hiányzik az OVA: 'Windows Server 2022 HU beallitva (Jelszo1).ova' – másold ide: D:\nincs_ilyen (vagy add meg: -OvaMappa <mappa>, ill. -OvaDC01/-OvaCL01/-OvaLNX01 <fájlnév>)
+ELŐFELTÉTEL HIBA: hiányzik az OVA: 'Windows 10 Enterprise LTSC 32 (jelszó_ a).ova' – másold ide: D:\nincs_ilyen (vagy add meg: -OvaMappa <mappa>, ill. -OvaDC01/-OvaCL01/-OvaLNX01 <fájlnév>)
+ELŐFELTÉTEL HIBA: hiányzik az OVA: 'Ubuvizsga2025.ova' – másold ide: D:\nincs_ilyen (vagy add meg: -OvaMappa <mappa>, ill. -OvaDC01/-OvaCL01/-OvaLNX01 <fájlnév>)

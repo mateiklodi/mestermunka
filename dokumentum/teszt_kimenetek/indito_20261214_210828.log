@@ -1,0 +1,149 @@
+﻿2026-12-14 21:08:28  NordTech telepítő indító – profil: Teljes, gyökér: D:\mestermunka-main\mestermunka-main, VM-ek: DC01 LNX01 CL01 LNXCL01, napló: D:\mestermunka-main\teszt_kimenetek\indito_20261214_210828.log, konzol: D:\mestermunka-main\teszt_kimenetek\konzol_20261214_210828.txt
+2026-12-14 21:08:29  INDUL  1. VM-ek létrehozása (00_vm_import) (várt: ~30 perc)
+2026-12-14 21:08:29  Gépmappa: D:\VMs
+2026-12-14 21:08:30  DC01 már létezik – import kihagyva
+2026-12-14 21:08:30  CL01 már létezik – import kihagyva
+2026-12-14 21:08:30  LNX01 már létezik – import kihagyva
+2026-12-14 21:08:30  CL01 : paravirt szolgáltató = minimal
+2026-12-14 21:08:31  NT-NAT DHCP-szerver újraindítva a fix címek miatt (nem futott: VBoxManage.exe: error: Failed to restart the server
+VBoxManage.exe: error: not running
+VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component DHCPServerWrap, interface IDHCPServer, callee IUnknown)
+2026-12-14 21:08:31  DC01 : 6144 MB RAM, 1 vCPU (profil: Teljes)
+2026-12-14 21:08:31  CL01 : 3072 MB RAM, 1 vCPU (profil: Teljes)
+2026-12-14 21:08:32  LNX01 : 4096 MB RAM, 1 vCPU (profil: Teljes)
+2026-12-14 21:08:32  LNXCL01 : 2048 MB RAM, 1 vCPU (profil: Teljes)
+2026-12-14 21:08:32  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 21:08:32  KÉSZ   1. VM-ek létrehozása (00_vm_import) – 3 s, OK minden VM megvolt
+2026-12-14 21:08:32  INDUL  2. DC01 és LNX01 indítása (várt: ~3 perc)
+2026-12-14 21:08:39  DC01 elindítva és fut (szabad RAM indítás előtt: 17176 MB, kell: 7168 MB)
+2026-12-14 21:08:46  LNX01 elindítva és fut (szabad RAM indítás előtt: 16867 MB, kell: 5120 MB)
+2026-12-14 21:08:46  KÉSZ   2. DC01 és LNX01 indítása – 14 s, OK 
+2026-12-14 21:08:46  INDUL  3. DC01 vendég-előkészítés (Guest Additions) (várt: ~20 perc)
+2026-12-14 21:10:27  DC01 : a vendég GA 7.1.6, a VirtualBox 7.1.16 – GA igazítása
+2026-12-14 21:10:27  DC01 : ISO csatolva (SATA 2/0): D:\VirtualBox\VBoxGuestAdditions.iso
+2026-12-14 21:10:35  DC01 : elindult (VBoxWindowsAdditions-amd64.exe)
+2026-12-14 21:12:43  KÉSZ   3. DC01 vendég-előkészítés (Guest Additions) – 237 s, OK GA igazítva: 7.1.6 -> 7.1.16 (GA 7.1.6 -> 7.1.16; GA exit 0)
+2026-12-14 21:12:43  INDUL  4. LNX01 vendég-előkészítés (SSH) (várt: ~15 perc)
+2026-12-14 21:12:50  KÉSZ   4. LNX01 vendég-előkészítés (SSH) – 7 s, OK SSH már működik
+2026-12-14 21:12:50  INDUL  5. LNXCL01 klón (ha hiányzik) (várt: ~10 perc)
+2026-12-14 21:12:50  KÉSZ   5. LNXCL01 klón (ha hiányzik) – 0 s, OK megvolt
+2026-12-14 21:12:50  INDUL  6. Szkriptek bemásolása: DC01 (várt: ~5 perc)
+2026-12-14 21:13:03  KÉSZ   6. Szkriptek bemásolása: DC01 – 13 s, OK windows + adatbazis
+2026-12-14 21:13:03  INDUL  7. Szkriptek bemásolása: LNX01 (várt: ~3 perc)
+2026-12-14 21:13:07  KÉSZ   7. Szkriptek bemásolása: LNX01 – 4 s, OK linux + adatbazis
+2026-12-14 21:13:07  INDUL  8. Telepítés indítása: DC01 00_telepites_mind + LNX01 00_mind.sh (várt: ~2 perc)
+2026-12-14 21:13:11  KÉSZ   8. Telepítés indítása: DC01 00_telepites_mind + LNX01 00_mind.sh – 4 s, OK mindkettő elindult
+2026-12-14 21:13:11  INDUL  9. LNX01 00_mind.sh befejezése (várt: ~20 perc)
+2026-12-14 21:14:28     ... várakozás: LNX01 00_mind.sh (77 / 3600 s)
+2026-12-14 21:15:12  KÉSZ   9. LNX01 00_mind.sh befejezése – 121 s, OK mind KESZ
+2026-12-14 21:15:12  INDUL  10. DC01 00_telepites_mind befejezése (várt: ~60 perc)
+2026-12-14 21:15:23  KÉSZ   10. DC01 00_telepites_mind befejezése – 11 s, OK KESZ
+2026-12-14 21:15:23  INDUL  11. CL01 indítása, 07_cl01_join (várt: ~20 perc)
+2026-12-14 21:15:30  CL01 elindítva és fut (szabad RAM indítás előtt: 7956 MB, kell: 4096 MB)
+2026-12-14 21:16:32     ... várakozás: CL01 guestcontrol (62 / 1800 s)
+2026-12-14 21:18:42  CL01 : a VBoxManage guestcontrol run kilépési kódja 1 (csak naplózva; az eredmény a jelölőfájlból)
+2026-12-14 21:19:06  FIGYELMEZTETÉS: CL01 GA 7.2.6, a VirtualBox 7.1.16 – szándékosan nem igazítjuk (a visszaléptetés futó 32 bites vendégen lefagyaszt)
+2026-12-14 21:20:03  CL01 : CL01 leállítva (20 s)
+2026-12-14 21:20:03  CL01 : pillanatkép 'join-elott' kész
+2026-12-14 21:20:10  CL01 elindítva és fut (szabad RAM indítás előtt: 8231 MB, kell: 4096 MB)
+2026-12-14 21:21:13     ... várakozás: CL01 guestcontrol (pillanatkép után) (63 / 1800 s)
+2026-12-14 21:23:17  CL01 : a VBoxManage guestcontrol run kilépési kódja 1 (csak naplózva; az eredmény a jelölőfájlból)
+2026-12-14 21:24:52  CL01 07_cl01_join kimenet (Rc=0):
+A gép (CL01) már tagja a(z) nordtech.local tartománynak.
+Nyomtató kész: NT-Nyomtato -> \\DC01\NT-Nyomtato
+
+NT_RC=0
+2026-12-14 21:26:03  KÉSZ   11. CL01 indítása, 07_cl01_join – 640 s, OK CL01 a nordtech.local tagja
+2026-12-14 21:26:03  INDUL  12. CL01 Chrome a GPO-ból, nyomtató (várt: ~15 perc)
+2026-12-14 21:27:34     ... folyamatban: 12. CL01 Chrome a GPO-ból, nyomtató – CL01 guestcontrol run (60 / 420 s)
+2026-12-14 21:27:44  CL01 : 'join-elott' pillanatkép törölve
+2026-12-14 21:27:44  KÉSZ   12. CL01 Chrome a GPO-ból, nyomtató – 100 s, OK chrome.exe megvan, NT-Nyomtato beállítva
+2026-12-14 21:27:44  INDUL  13. LNXCL01 indítása, 00_kliens_lnxcl01.sh (várt: ~10 perc)
+2026-12-14 21:27:54  LNXCL01 elindítva és fut (szabad RAM indítás előtt: 5751 MB, kell: 3072 MB)
+2026-12-14 21:28:48  LNXCL01 : SSH már működik
+2026-12-14 21:29:06  KÉSZ   13. LNXCL01 indítása, 00_kliens_lnxcl01.sh – 82 s, OK 2026-12-14 21:29:07  KÉSZ: lnxcl01 (10.1.100.30), SSH fut. Következő: az LNX01-en  bash ansible/futtatas.sh
+2026-12-14 21:29:06  INDUL  14. Ansible (LNX01 -> LNXCL01) (várt: ~5 perc)
+2026-12-14 21:30:11  KÉSZ   14. Ansible (LNX01 -> LNXCL01) – 65 s, OK lnxcl01                    : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+2026-12-14 21:30:11  INDUL  15. Tesztek: T101–T109 (02_tesztek.ps1) (várt: ~15 perc)
+2026-12-14 21:31:11     ... folyamatban: tesztek (Mind) (60 s)
+2026-12-14 21:32:12     ... folyamatban: tesztek (Mind) (121 s)
+2026-12-14 21:33:13     ... folyamatban: tesztek (Mind) (182 s)
+2026-12-14 21:34:14     ... folyamatban: tesztek (Mind) (243 s)
+2026-12-14 21:35:16     ... folyamatban: tesztek (Mind) (305 s)
+2026-12-14 21:35:33  02_tesztek (Mind) kimenete (kód: 0):
+Előfeltételek rendben (Mind): a VM-ek futnak, életjel OK, guestcontrol és SSH válaszol.
+PASS  T101 legalább 6 AD-felhasználó a NordTech OU-ban, csoporttagság
+PASS  T101 tartományi belépés a CL01-en (kovacs.anna)
+PASS  T102 a CL01 DHCP-címe (split-scope: DC01 .100–.179 vagy LNX01/Kea .180–.199)
+PASS  T102 DHCP-hatókör a DC01-en (aktív, .100–.179)
+PASS  T103 DNS-feloldás a CL01-ről (AD-zóna, nordtech.hu, PTR, külső név)
+PASS  T104 HTTP/HTTPS a CL01-ről (IIS intranet, Apache www)
+PASS  T105 szabo.eva (Pénzügy) ír a Penzugy és Kozos megosztásba, visszaolvasással
+PASS  T105 kovacs.anna (Iroda) a Penzugy-be nem ír, a Kozos-ba igen
+PASS  T106 nyomtatás az NT-Nyomtato-ra (port: \\DC01\NT-Nyomtato, kovacs.anna)
+PASS  T106 a feladat kinyomtatva: a jelölő a DC01 .prn fájljában, 307-es esemény, üres sor
+PASS  T107 Windows Server Backup: napi 21:00, cél a MENTES kötet
+PASS  T108 Chrome a GPO-ból a CL01-en
+PASS  T109 Frissítési szabályzat: nincs automatikus Windows Update (DC01, NoAutoUpdate = 1)
+PASS  T109 Frissítési szabályzat: nincs automatikus Windows Update (CL01, NoAutoUpdate = 1)
+Windows: OSSZESITES: minden teszt PASS -> D:\mestermunka-main\teszt_kimenetek\vegleges_windows_T101-T108.txt
+PASS  legalább 6 felhasználó az LDAP-ban
+PASS  kovacs.anna hitelesítése (ldapwhoami)
+PASS  kea-dhcp4-server fut
+PASS  a Kea tartománya 10.1.100.180–199
+PASS  DHCPOFFER a 10.1.100.20-tól (Kea; legfeljebb 6 DISCOVER az LNXCL01-ről)
+PASS  www.nordtech.hu -> 10.1.100.20
+PASS  intranet.nordtech.local -> 10.1.100.10 (továbbítás a DC01-re)
+PASS  fordított keresés 10.1.100.20
+PASS  külső név (ubuntu.com) feloldása
+PASS  http -> 301 átirányítás https-re
+PASS  https -> 200 és NordTech oldal
+PASS  feltöltés helyes jelszóval
+PASS  rossz jelszó elutasítva
+PASS  PDF nyomtató elérhető
+PASS  nyomtatás -> PDF fájl készül
+PASS  cron-bejegyzés megvan
+PASS  mentő job RC 0
+PASS  a mai archívumban benne van az LDIF
+PASS  a csomagok fent vannak (htop curl ldap-utils smbclient cups-client)
+PASS  LNX01: apt-daily / apt-daily-upgrade időzítő maszkolva és áll
+PASS  LNX01: 20auto-upgrades = 0 (csomaglista és frissítés)
+PASS  LNXCL01: időzítők maszkolva, 20auto-upgrades = 0
+PASS  slapd kea named apache2 smbd cups ssh aktív
+OSSZESITES: minden teszt PASS
+Linux: RC 0 -> D:\mestermunka-main\teszt_kimenetek\vegleges_linux_T101-T108.txt
+EREDMÉNY: minden teszt PASS
+2026-12-14 21:35:33  KÉSZ   15. Tesztek: T101–T109 (02_tesztek.ps1) – 322 s, OK 37 PASS / 0 FAIL – vegleges_windows_T101-T108.txt, vegleges_linux_T101-T108.txt
+2026-12-14 21:35:33  INDUL  16. Automatikus frissítés visszaengedése (Linux + Windows) (várt: ~3 perc)
+2026-12-14 21:35:38  LNX01 : FRISSITES_OK lnx01: apt-daily-upgrade.timer enabled/active, 20auto-upgrades = 1
+2026-12-14 21:35:44  LNXCL01 : FRISSITES_OK lnxcl01: apt-daily-upgrade.timer enabled/active, 20auto-upgrades = 1
+2026-12-14 21:36:40  KÉSZ   16. Automatikus frissítés visszaengedése (Linux + Windows) – 67 s, OK LNX01 OK, LNXCL01 OK, DC01 + GPO OK, CL01 OK (gpupdate)
+2026-12-14 21:36:41  ZÁRÓ ÁLLAPOT: DC01=running, CL01=running, LNX01=running, LNXCL01=running; szabad RAM: 4485 MB
+2026-12-14 21:36:41  Naplóból kimaradt sorok (fájlzár): 0
+2026-12-14 21:36:41  FELOLDÁS összesen (valóban álló gép): 0 esemény, ebből utána haladt: 0
+2026-12-14 21:36:41  FELOLDÁS (pillanatkép) összesen (CL01): 0
+2026-12-14 21:36:41  ÖSSZESÍTÉS
+
+Lepes                                                            Ido   Eredmeny                                                                                                             
+-----                                                            ---   --------                                                                                                             
+1. VM-ek létrehozása (00_vm_import)                              3 s   OK minden VM megvolt                                                                                                 
+2. DC01 és LNX01 indítása                                        14 s  OK                                                                                                                   
+3. DC01 vendég-előkészítés (Guest Additions)                     237 s OK GA igazítva: 7.1.6 -> 7.1.16 (GA 7.1.6 -> 7.1.16; GA exit 0)                                                      
+4. LNX01 vendég-előkészítés (SSH)                                7 s   OK SSH már működik                                                                                                   
+5. LNXCL01 klón (ha hiányzik)                                    0 s   OK megvolt                                                                                                           
+6. Szkriptek bemásolása: DC01                                    13 s  OK windows + adatbazis                                                                                               
+7. Szkriptek bemásolása: LNX01                                   4 s   OK linux + adatbazis                                                                                                 
+8. Telepítés indítása: DC01 00_telepites_mind + LNX01 00_mind.sh 4 s   OK mindkettő elindult                                                                                                
+9. LNX01 00_mind.sh befejezése                                   121 s OK mind KESZ                                                                                                         
+10. DC01 00_telepites_mind befejezése                            11 s  OK KESZ                                                                                                              
+11. CL01 indítása, 07_cl01_join                                  640 s OK CL01 a nordtech.local tagja                                                                                       
+12. CL01 Chrome a GPO-ból, nyomtató                              100 s OK chrome.exe megvan, NT-Nyomtato beállítva                                                                          
+13. LNXCL01 indítása, 00_kliens_lnxcl01.sh                       82 s  OK 2026-12-14 21:29:07  KÉSZ: lnxcl01 (10.1.100.30), SSH fut. Következő: az LNX01-en  bash ansible/futtatas.sh       
+14. Ansible (LNX01 -> LNXCL01)                                   65 s  OK lnxcl01                    : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+15. Tesztek: T101–T109 (02_tesztek.ps1)                          322 s OK 37 PASS / 0 FAIL – vegleges_windows_T101-T108.txt, vegleges_linux_T101-T108.txt                                   
+16. Automatikus frissítés visszaengedése (Linux + Windows)       67 s  OK LNX01 OK, LNXCL01 OK, DC01 + GPO OK, CL01 OK (gpupdate)                                                           
+
+
+
+2026-12-14 21:36:41  EREDMÉNY: minden lépés OK

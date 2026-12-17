@@ -1,0 +1,22 @@
+﻿NordTech T101–T108 – 2026-12-14 02:44:27 – VM-ek: DC01-KICSI CL01-KICSI LNX01-KICSI LNXCL01-KICSI – forraskod SHA256: 264BF921ECEFEAF9 (51 fájl)
+DC01: www.nordtech.hu feloldása a feltételes továbbítón át (-> LNX01 BIND)
+    www.nordtech.hu -> 10.1.100.20 (DC01 DNS, feltételes továbbító)
+PASS  T103 DC01: www.nordtech.hu feloldása a feltételes továbbítón át (-> LNX01 BIND)
+DC01: https://www.nordtech.hu/ 200 és http -> 301 (LNX01 Apache)
+    https://www.nordtech.hu/ -> 200
+    http://www.nordtech.hu/ -> 301 https://www.nordtech.hu/
+PASS  T104 DC01: https://www.nordtech.hu/ 200 és http -> 301 (LNX01 Apache)
+LNX01: intranet.nordtech.local -> 10.1.100.10 (BIND továbbítás a DC01-re)
+    10.1.100.10
+PASS  T103 LNX01: intranet.nordtech.local -> 10.1.100.10 (BIND továbbítás a DC01-re)
+LNX01: https://intranet.nordtech.local/ 200 (DC01 IIS)
+    200
+PASS  T104 LNX01: https://intranet.nordtech.local/ 200 (DC01 IIS)
+DHCP split-scope: a DC01 és a Kea hatóköre is aktív, a tartományok nem fednek át
+    DC01=10.1.100.100-10.1.100.179 Active
+    active
+    10.1.100.180 - 10.1.100.199
+    DC01 .100–.179, Kea .180–.199 – átfedés: nincs
+PASS  T102 DHCP split-scope: a DC01 és a Kea hatóköre is aktív, a tartományok nem fednek át
+
+OSSZESITES: minden teszt PASS

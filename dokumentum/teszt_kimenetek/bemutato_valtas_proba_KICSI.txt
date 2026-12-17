@@ -1,0 +1,110 @@
+﻿=== 03 váltó-próba 2026-12-14 02:50:26
+--- Windows : kód 0, 153 s
+02:50:28  DC01-KICSI indítása (szabad RAM: 20774 MB)...
+02:51:48  DC01-KICSI válaszol (guestcontrol), óra rendben (eltérés: 1 s)
+02:51:49  CL01-KICSI indítása (szabad RAM: 17570 MB)...
+02:52:58  CL01-KICSI válaszol (guestcontrol), óra rendben (eltérés: 0 s)
+
+  DC01-KICSI       running
+  CL01-KICSI       running
+  LNX01-KICSI      saved
+  LNXCL01-KICSI    saved
+  szabad RAM: 15886 MB
+Bemutató-mód: Windows – kész.
+--- Linux : kód 1, 304 s
+02:53:00  CL01-KICSI leállítása...
+
+  DC01-KICSI       running
+  CL01-KICSI       running
+  LNX01-KICSI      saved
+  LNXCL01-KICSI    saved
+  szabad RAM: 15823 MB
+HIBA: CL01-KICSI leállítása után az állapot: running (várt: poweroff)
+=== 2. kör (javított Windows-leállítás) 2026-12-14 03:01:06
+--- Linux : kód 1, 325 s
+03:01:07  CL01-KICSI leállítása...
+03:01:22  CL01-KICSI leállítva
+03:01:22  DC01-KICSI leállítása...
+
+  DC01-KICSI       running
+  CL01-KICSI       poweroff
+  LNX01-KICSI      saved
+  LNXCL01-KICSI    saved
+  szabad RAM: 17480 MB
+HIBA: DC01-KICSI leállítása után az állapot: running (várt: poweroff)
+=== 3. kör (leállítás 3 próbával) 2026-12-14 03:08:45
+--- Windows : kód 0, 167 s
+03:08:47  DC01-KICSI indítása (szabad RAM: 20603 MB)...
+03:10:18  DC01-KICSI válaszol (guestcontrol), óra rendben (eltérés: 1 s)
+03:10:19  CL01-KICSI indítása (szabad RAM: 18592 MB)...
+03:11:32  CL01-KICSI válaszol (guestcontrol), óra rendben (eltérés: 1 s)
+
+  DC01-KICSI       running
+  CL01-KICSI       running
+  LNX01-KICSI      saved
+  LNXCL01-KICSI    saved
+  szabad RAM: 15764 MB
+Bemutató-mód: Windows – kész.
+--- Linux : kód 1, 654 s
+03:11:33  CL01-KICSI leállítása...
+03:11:53  CL01-KICSI leállítva
+03:11:53  DC01-KICSI leállítása...
+03:12:15  DC01-KICSI leállítva
+03:12:16  LNX01-KICSI visszatöltése (szabad RAM: 20876 MB)...
+
+  DC01-KICSI       poweroff
+  CL01-KICSI       poweroff
+  LNX01-KICSI      running
+  LNXCL01-KICSI    saved
+  szabad RAM: 19145 MB
+HIBA: LNX01-KICSI SSH 10 perc alatt sem válaszolt
+=== 4. kör (-Cel D:\VMs\kicsi; a 3. kör Linux-hibája a próbahívásom hibája volt: hiányzó -Cel, rossz kulcs) 2026-12-14 03:22:46
+--- Linux : kód 0, 17 s
+03:22:47  LNX01-KICSI már fut
+03:22:47  LNXCL01-KICSI visszatöltése (szabad RAM: 19048 MB)...
+03:23:02  LNXCL01-KICSI válaszol (SSH), óra a gazdagéphez igazítva: 2026-12-14 03:23:01
+
+  DC01-KICSI       poweroff
+  CL01-KICSI       poweroff
+  LNX01-KICSI      running
+  LNXCL01-KICSI    running
+  szabad RAM: 17920 MB
+Bemutató-mód: Linux – kész.
+--- Kereszt : kód 0, 130 s
+03:23:04  LNXCL01-KICSI mentése...
+03:23:10  LNXCL01-KICSI mentve
+03:23:10  DC01-KICSI indítása (szabad RAM: 18667 MB)...
+03:25:12  DC01-KICSI válaszol (guestcontrol), óra rendben (eltérés: 5 s)
+03:25:12  LNX01-KICSI már fut
+
+  DC01-KICSI       running
+  CL01-KICSI       poweroff
+  LNX01-KICSI      running
+  LNXCL01-KICSI    saved
+  szabad RAM: 17160 MB
+Bemutató-mód: Kereszt – kész.
+--- Windows : kód 0, 86 s
+03:25:15  LNX01-KICSI mentése...
+03:25:22  LNX01-KICSI mentve
+03:25:23  DC01-KICSI már fut
+03:25:23  CL01-KICSI indítása (szabad RAM: 17011 MB)...
+03:26:38  CL01-KICSI válaszol (guestcontrol), óra rendben (eltérés: 1 s)
+
+  DC01-KICSI       running
+  CL01-KICSI       running
+  LNX01-KICSI      saved
+  LNXCL01-KICSI    saved
+  szabad RAM: 15920 MB
+Bemutató-mód: Windows – kész.
+--- Mentes : kód 0, 44 s
+03:26:40  CL01-KICSI leállítása...
+03:27:00  CL01-KICSI leállítva
+03:27:00  DC01-KICSI leállítása...
+03:27:23  DC01-KICSI leállítva
+
+  DC01-KICSI       poweroff
+  CL01-KICSI       poweroff
+  LNX01-KICSI      saved
+  LNXCL01-KICSI    saved
+  szabad RAM: 21065 MB
+Bemutató-mód: Mentes – kész.

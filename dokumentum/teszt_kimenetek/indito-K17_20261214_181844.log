@@ -1,0 +1,150 @@
+﻿2026-12-14 18:18:44  NordTech telepítő indító – profil: Kicsi, gyökér: D:\mestermunka-main\profil_munka, VM-ek: DC01-K17 LNX01-K17 CL01-K17 LNXCL01-K17, napló: D:\mestermunka-main\teszt_kimenetek\indito-K17_20261214_181844.log, konzol: D:\mestermunka-main\teszt_kimenetek\konzol-K17_20261214_181843.txt
+2026-12-14 18:18:44  INDUL  1. VM-ek létrehozása (00_vm_import) (várt: ~30 perc)
+2026-12-14 18:18:45  NT-NAT-K17 hálózat létrehozva (10.0.9.0/24)
+2026-12-14 18:18:45  NT-NAT-K17 DHCP-szerver létrehozva (10.0.9.3, tartomány .4–.254)
+2026-12-14 18:18:45  Porttovábbítás: 127.0.0.1:2283 -> 10.0.9.4:22
+2026-12-14 18:18:45  Porttovábbítás: 127.0.0.1:2284 -> 10.0.9.5:22
+2026-12-14 18:18:45  DC01-K17 import indul: D:\mestermunka-main\Windows Server 2022 HU beallitva (Jelszo1).ova
+2026-12-14 18:20:45  DC01-K17 import kész (120 s)
+2026-12-14 18:20:45  CL01-K17 import indul: D:\mestermunka-main\Windows 10 Enterprise LTSC 32 (jelszó_ a).ova
+2026-12-14 18:21:51  CL01-K17 import kész (65 s)
+2026-12-14 18:21:51  LNX01-K17 import indul: D:\mestermunka-main\Ubuvizsga2025.ova
+2026-12-14 18:23:03  LNX01-K17 import kész (72 s)
+2026-12-14 18:23:03  CL01-K17 : paravirt szolgáltató = minimal
+2026-12-14 18:23:03  Mentési lemez létrehozva: D:\VMs\k17\DC01-K17\backup.vdi
+2026-12-14 18:23:03  Mentési lemez csatolva: DC01-K17 (SATA, port 1)
+2026-12-14 18:23:04  DC01-K17 : üres DVD-meghajtó hozzáadva (SATA, port 3)
+2026-12-14 18:23:04  DC01-K17 : üres DVD-meghajtó hozzáadva (SATA, port 4)
+2026-12-14 18:23:04  LNXCL01-K17 klón most kimarad (-KlonNelkul)
+2026-12-14 18:23:04  DC01-K17 : 3072 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 18:23:04  CL01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 18:23:05  LNX01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 18:23:05  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 18:23:05  KÉSZ   1. VM-ek létrehozása (00_vm_import) – 261 s, OK importálva: DC01-K17, CL01-K17, LNX01-K17
+2026-12-14 18:23:05  LNX01-K17 nem fut
+2026-12-14 18:23:05  INDUL  2. DC01-K17 indítása (A fázis: Windows-pár) (várt: ~3 perc)
+2026-12-14 18:23:12  DC01-K17 elindítva és fut (szabad RAM indítás előtt: 20249 MB, kell: 3584 MB)
+2026-12-14 18:23:12  KÉSZ   2. DC01-K17 indítása (A fázis: Windows-pár) – 8 s, OK 
+2026-12-14 18:23:12  INDUL  3. DC01-K17 vendég-előkészítés (Guest Additions) (várt: ~20 perc)
+2026-12-14 18:23:13  DC01-K17 : nincs Guest Additions – telepítés a konzolon át
+2026-12-14 18:23:13  DC01-K17 : ISO csatolva (SATA 3/0): D:\VirtualBox\VBoxGuestAdditions.iso
+2026-12-14 18:23:13  DC01-K17 : ISO csatolva (SATA 4/0): D:\VMs\k17\tmp\nt_win_boot.iso
+2026-12-14 18:23:13  DC01-K17 : várakozás a bejelentkező képernyőre (240 s)
+2026-12-14 18:27:13  DC01-K17 : 1. próba – belépés (Ctrl+Alt+Del, jelszó), Futtatás ablak, nts.cmd
+2026-12-14 18:30:40     ... várakozás: DC01-K17 Guest Additions (telepítés + újraindítás) (61 / 1200 s)
+2026-12-14 18:31:41     ... várakozás: DC01-K17 Guest Additions (telepítés + újraindítás) (122 / 1200 s)
+2026-12-14 18:32:29  KÉSZ   3. DC01-K17 vendég-előkészítés (Guest Additions) – 557 s, OK Guest Additions telepítve (1. próba)
+2026-12-14 18:32:29  INDUL  6. Szkriptek bemásolása: DC01-K17 (várt: ~5 perc)
+2026-12-14 18:33:02  KÉSZ   6. Szkriptek bemásolása: DC01-K17 – 33 s, OK windows + adatbazis
+2026-12-14 18:33:02  INDUL  8. Telepítés indítása: DC01-K17 00_telepites_mind (várt: ~2 perc)
+2026-12-14 18:33:18  KÉSZ   8. Telepítés indítása: DC01-K17 00_telepites_mind – 16 s, OK DC01-K17 00_telepites_mind elindult
+2026-12-14 18:33:18  INDUL  10. DC01-K17 00_telepites_mind befejezése (várt: ~60 perc)
+2026-12-14 18:34:51     ... várakozás: DC01-K17 00_telepites_mind (93 / 7200 s)
+2026-12-14 18:36:34     ... várakozás: DC01-K17 00_telepites_mind (196 / 7200 s)
+2026-12-14 18:37:53     ... várakozás: DC01-K17 00_telepites_mind (275 / 7200 s)
+2026-12-14 18:41:52     ... várakozás: DC01-K17 00_telepites_mind (515 / 7200 s)
+2026-12-14 18:43:14     ... várakozás: DC01-K17 00_telepites_mind (596 / 7200 s)
+2026-12-14 18:44:18     ... várakozás: DC01-K17 00_telepites_mind (660 / 7200 s)
+2026-12-14 18:45:25     ... várakozás: DC01-K17 00_telepites_mind (727 / 7200 s)
+2026-12-14 18:46:33     ... várakozás: DC01-K17 00_telepites_mind (795 / 7200 s)
+2026-12-14 18:47:40     ... várakozás: DC01-K17 00_telepites_mind (862 / 7200 s)
+2026-12-14 18:49:44     ... várakozás: DC01-K17 00_telepites_mind (986 / 7200 s)
+2026-12-14 18:51:45     ... várakozás: DC01-K17 00_telepites_mind (1107 / 7200 s)
+2026-12-14 18:53:32     ... várakozás: DC01-K17 00_telepites_mind (1214 / 7200 s)
+2026-12-14 18:55:19     ... várakozás: DC01-K17 00_telepites_mind (1321 / 7200 s)
+2026-12-14 18:57:09     ... várakozás: DC01-K17 00_telepites_mind (1431 / 7200 s)
+2026-12-14 18:59:04     ... várakozás: DC01-K17 00_telepites_mind (1546 / 7200 s)
+2026-12-14 19:00:16  KÉSZ   10. DC01-K17 00_telepites_mind befejezése – 1618 s, OK KESZ
+2026-12-14 19:00:16  INDUL  11. CL01-K17 indítása, 07_cl01_join (várt: ~20 perc)
+2026-12-14 19:00:24  CL01-K17 elindítva és fut (szabad RAM indítás előtt: 16998 MB, kell: 2048 MB)
+2026-12-14 19:01:26     ... várakozás: CL01-K17 guestcontrol (61 / 1800 s)
+2026-12-14 19:03:20  CL01-K17 : a VBoxManage guestcontrol run kilépési kódja 1 (csak naplózva; az eredmény a jelölőfájlból)
+2026-12-14 19:03:21     ... várakozás: CL01-K17 guestcontrol (177 / 1800 s)
+2026-12-14 19:04:54  FIGYELMEZTETÉS: CL01-K17 GA 7.2.6, a VirtualBox 7.1.16 – szándékosan nem igazítjuk (a visszaléptetés futó 32 bites vendégen lefagyaszt)
+2026-12-14 19:06:59  CL01-K17 : CL01-K17 leállítva (0 s)
+2026-12-14 19:06:59  CL01-K17 : pillanatkép 'join-elott' kész
+2026-12-14 19:07:06  CL01-K17 elindítva és fut (szabad RAM indítás előtt: 17108 MB, kell: 2048 MB)
+2026-12-14 19:08:07     ... várakozás: CL01-K17 guestcontrol (pillanatkép után) (61 / 1800 s)
+2026-12-14 19:10:42     ... folyamatban: 11. CL01-K17 indítása, 07_cl01_join – CL01-K17 guestcontrol run (60 / 1620 s)
+2026-12-14 19:11:49  CL01-K17 07_cl01_join kimenet (Rc=-1):
+a parancs nem indult el (nincs jelölőfájl; guestcontrol kód: 0): WARNING: The changes will take effect after you restart the computer DESKTOP-4NREFD3.
+Bel�ptetve: CL01 -> nordtech.local (OU=Szamitogepek,OU=NordTech,DC=nordtech,DC=local). �jraind�t�s...
+�jraind�t�s ut�n a GPO feltelep�ti a Chrome-ot (ellen�rz�s: gpresult /r).
+
+NT_RC=0
+2026-12-14 19:14:36  CL01-K17 : a VBoxManage guestcontrol run kilépési kódja 1 (csak naplózva; az eredmény a jelölőfájlból)
+2026-12-14 19:14:36  KÉSZ   11. CL01-K17 indítása, 07_cl01_join – 859 s, OK CL01 a nordtech.local tagja
+2026-12-14 19:14:36  INDUL  12. CL01-K17 Chrome a GPO-ból, nyomtató (várt: ~15 perc)
+2026-12-14 19:15:38     ... várakozás: Chrome a CL01-K17-en (62 / 4500 s)
+2026-12-14 19:17:02     ... várakozás: Chrome a CL01-K17-en (147 / 4500 s)
+2026-12-14 19:18:55     ... folyamatban: 12. CL01-K17 Chrome a GPO-ból, nyomtató – CL01-K17 guestcontrol run (60 / 420 s)
+2026-12-14 19:19:14  CL01-K17 : 'join-elott' pillanatkép törölve
+2026-12-14 19:19:14  KÉSZ   12. CL01-K17 Chrome a GPO-ból, nyomtató – 278 s, OK chrome.exe megvan, NT-Nyomtato beállítva
+2026-12-14 19:19:14  INDUL  12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17) (várt: ~5 perc)
+2026-12-14 19:34:42  02_tesztek (Windows) kimenete (kód: 1):
+Előfeltételek rendben (Windows): a VM-ek futnak, életjel OK, guestcontrol és SSH válaszol.
+PASS  T101 legalább 6 AD-felhasználó a NordTech OU-ban, csoporttagság
+PASS  T101 tartományi belépés a CL01-en (kovacs.anna)
+PASS  T102 a CL01 DHCP-címe (split-scope: DC01 .100–.179 vagy LNX01/Kea .180–.199)
+PASS  T102 DHCP-hatókör a DC01-en (aktív, .100–.179)
+PASS  T103 DNS-feloldás a CL01-ről (AD-zóna, PTR, külső név)
+ATHELYEZVE  T103 www.nordtech.hu feloldása a DC01 feltételes továbbítóján át (az LNX01 BIND-je kell hozzá) – a kereszt-fázisban ellenőrizve (a szerverekről)
+PASS  T104 HTTP/HTTPS a CL01-ről (IIS intranet)
+ATHELYEZVE  T104 https://www.nordtech.hu/ 200 és http -> 301 (az LNX01 Apache-ja kell hozzá) – a kereszt-fázisban ellenőrizve (a szerverekről)
+PASS  T105 szabo.eva (Pénzügy) ír a Penzugy és Kozos megosztásba, visszaolvasással
+PASS  T105 kovacs.anna (Iroda) a Penzugy-be nem ír, a Kozos-ba igen
+PASS  T106 nyomtatás az NT-Nyomtato-ra (port: \\DC01\NT-Nyomtato, kovacs.anna)
+PASS  T106 a feladat kinyomtatva: a jelölő a DC01 .prn fájljában, 307-es esemény, üres sor
+PASS  T107 Windows Server Backup: napi 21:00, cél a MENTES kötet
+PASS  T108 Chrome a GPO-ból a CL01-en
+    (DC01-K17, Rendszergazda: vendég-munkamenet hiba, 1. próba – újra 20 s múlva)
+    (DC01-K17, Rendszergazda: vendég-munkamenet hiba, 2. próba – újra 20 s múlva)
+    (DC01-K17, Rendszergazda: vendég-munkamenet hiba, 3. próba – újra 20 s múlva)
+    (DC01-K17, Rendszergazda: vendég-munkamenet hiba, 4. próba – újra 20 s múlva)
+FAIL  T109 Frissítési szabályzat: nincs automatikus Windows Update (DC01-K17, NoAutoUpdate = 1)
+PASS  T109 Frissítési szabályzat: nincs automatikus Windows Update (CL01-K17, NoAutoUpdate = 1)
+Windows: OSSZESITES: 1 FAIL (ATHELYEZVE a kereszt-fázisba: 2) -> D:\mestermunka-main\teszt_kimenetek\vegleges-K17_windows_T101-T108.txt
+EREDMÉNY: HIBA (Windows FAIL: 1)
+2026-12-14 19:34:42  HIBA   12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17) – 929 s: tesztek (Windows): 13 PASS / 1 FAIL, kilépési kód 1 (részletek: D:\mestermunka-main\teszt_kimenetek\vegleges-K17_*_T101-T108.txt)
+2026-12-14 19:34:42         hely: 898. sor: if ($kod -ne 0) { throw "tesztek ($Oldal): $pass PASS / $fail FAIL, kilépési kód $kod (részletek: $NaploMappa\vegleges$Utotag`_*_T101-T108.txt)" }
+at Invoke-Tesztek, D:\mestermunka-main\profil_munka\forraskod\virtualbox\01_telepites_indito.ps1: line 898
+at <ScriptBlock>, D:\mestermunka-main\profil_munka\forraskod\virtualbox\01_telepites_indito.ps1: line 977
+at Invoke-Lepes, D:\mestermunka-main\profil_munka\forraskod\virtualbox\01_telepites_indito.ps1: line 157
+at <ScriptBlock>, D:\mestermunka-main\profil_munka\forraskod\virtualbox\01_telepites_indito.ps1: line 977
+2026-12-14 19:34:42  Az automatikus frissítés tiltva MARAD (a futás hibával szakadt meg; félkész telepítésre ne induljon frissítés)
+2026-12-14 19:34:44  ZÁRÓ ÁLLAPOT: DC01-K17=running, CL01-K17=running, LNX01-K17=poweroff, LNXCL01-K17=nincs; szabad RAM: 15081 MB
+2026-12-14 19:34:44  Naplóból kimaradt sorok (fájlzár): 0
+2026-12-14 19:34:44  FELOLDÁS összesen (valóban álló gép): 0 esemény, ebből utána haladt: 0
+2026-12-14 19:34:44  FELOLDÁS (pillanatkép) összesen (CL01-K17): 0
+2026-12-14 19:34:44  ÖSSZESÍTÉS
+
+Lepes                                                                   Ido    Eredmeny                                                                                                                               
+-----                                                                   ---    --------                                                                                                                               
+1. VM-ek létrehozása (00_vm_import)                                     261 s  OK importálva: DC01-K17, CL01-K17, LNX01-K17                                                                                           
+2. DC01-K17 indítása (A fázis: Windows-pár)                             8 s    OK                                                                                                                                     
+3. DC01-K17 vendég-előkészítés (Guest Additions)                        557 s  OK Guest Additions telepítve (1. próba)                                                                                                
+6. Szkriptek bemásolása: DC01-K17                                       33 s   OK windows + adatbazis                                                                                                                 
+8. Telepítés indítása: DC01-K17 00_telepites_mind                       16 s   OK DC01-K17 00_telepites_mind elindult                                                                                                 
+10. DC01-K17 00_telepites_mind befejezése                               1618 s OK KESZ                                                                                                                                
+11. CL01-K17 indítása, 07_cl01_join                                     859 s  OK CL01 a nordtech.local tagja                                                                                                         
+12. CL01-K17 Chrome a GPO-ból, nyomtató                                 278 s  OK chrome.exe megvan, NT-Nyomtato beállítva                                                                                            
+12/b. Tesztek: Windows-oldal (DC01-K17 + CL01-K17)                      929 s  HIBA: tesztek (Windows): 13 PASS / 1 FAIL, kilépési kód 1 (részletek: D:\mestermunka-main\teszt_kimenetek\vegleges-K17_*_T101-T108.txt)
+12/c. Windows-pár leállítása                                            -      KIMARADT                                                                                                                               
+2/b. LNX01-K17 indítása (B fázis: Linux-pár)                            -      KIMARADT                                                                                                                               
+4. LNX01-K17 vendég-előkészítés (SSH)                                   -      KIMARADT                                                                                                                               
+5. LNXCL01-K17 klón (ha hiányzik)                                       -      KIMARADT                                                                                                                               
+7. Szkriptek bemásolása: LNX01-K17                                      -      KIMARADT                                                                                                                               
+8/b. Telepítés indítása: LNX01-K17 00_mind.sh                           -      KIMARADT                                                                                                                               
+9. LNX01-K17 00_mind.sh befejezése                                      -      KIMARADT                                                                                                                               
+13. LNXCL01-K17 indítása, 00_kliens_lnxcl01.sh                          -      KIMARADT                                                                                                                               
+14. Ansible (LNX01-K17 -> LNXCL01-K17)                                  -      KIMARADT                                                                                                                               
+15. Tesztek: Linux-oldal (LNX01-K17 + LNXCL01-K17)                      -      KIMARADT                                                                                                                               
+15/b. LNXCL01-K17 mentett állapotba                                     -      KIMARADT                                                                                                                               
+15/c. Kereszt-fázis: DC01-K17 visszatöltése (LNX01-K17 fut)             -      KIMARADT                                                                                                                               
+15/d. Tesztek: kereszt-ellenőrzés a szerverekről (DC01-K17 + LNX01-K17) -      KIMARADT                                                                                                                               
+16. Automatikus frissítés visszaengedése (Linux + Windows)              -      KIMARADT                                                                                                                               
+
+
+
+2026-12-14 19:34:44  EREDMÉNY: HIBA (részletek fent)

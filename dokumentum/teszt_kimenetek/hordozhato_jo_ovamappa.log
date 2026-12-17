@@ -1,0 +1,7 @@
+﻿VirtualBox: 7.1.6r167084 (C:\Program Files\Oracle\VirtualBox\VBoxManage.exe)
+A VM-ek már megvannak (DC01, CL01, LNX01): OVA és lemezhely-ellenőrzés kihagyva
+RAM: 32 GB fizikai, 6.1 GB szabad (a VM-ek együtt: 15 GB)
+Logikai magok: 12
+Hyper-V / hipervizor jelen: True (ha igen, a VirtualBox lassabb NEM módban fut, de működik)
+FIGYELMEZTETÉS: most csak 6.1 GB szabad RAM van (a VM-ek együtt 15 GB-ot kérnek): zárj be más programokat, különben lassú lesz / lapozni fog
+Előfeltételek rendben.

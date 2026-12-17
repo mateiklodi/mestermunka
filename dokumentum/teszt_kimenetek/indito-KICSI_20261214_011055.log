@@ -1,0 +1,217 @@
+﻿2026-12-14 01:10:55  NordTech telepítő indító – profil: Kicsi, gyökér: D:\mestermunka-main\mestermunka-main, VM-ek: DC01-KICSI LNX01-KICSI CL01-KICSI LNXCL01-KICSI, napló: D:\mestermunka-main\teszt_kimenetek\indito-KICSI_20261214_011055.log, konzol: D:\mestermunka-main\teszt_kimenetek\konzol-KICSI_20261214_011055.txt
+2026-12-14 01:10:56  INDUL  1. VM-ek létrehozása (00_vm_import) (várt: ~30 perc)
+2026-12-14 01:10:56  NT-NAT-KICSI hálózat létrehozva (10.0.5.0/24)
+2026-12-14 01:10:57  NT-NAT-KICSI DHCP-szerver létrehozva (10.0.5.3, tartomány .4–.254)
+2026-12-14 01:10:57  Porttovábbítás: 127.0.0.1:2243 -> 10.0.5.4:22
+2026-12-14 01:10:57  Porttovábbítás: 127.0.0.1:2244 -> 10.0.5.5:22
+2026-12-14 01:10:57  DC01-KICSI import indul: D:\mestermunka-main\Windows Server 2022 HU beallitva (Jelszo1).ova
+2026-12-14 01:12:52  DC01-KICSI import kész (115 s)
+2026-12-14 01:12:52  CL01-KICSI import indul: D:\mestermunka-main\Windows 10 Enterprise LTSC 32 (jelszó_ a).ova
+2026-12-14 01:13:50  CL01-KICSI import kész (58 s)
+2026-12-14 01:13:50  LNX01-KICSI import indul: D:\mestermunka-main\Ubuvizsga2025.ova
+2026-12-14 01:14:58  LNX01-KICSI import kész (67 s)
+2026-12-14 01:14:58  Mentési lemez létrehozva: D:\VMs\kicsi\DC01-KICSI\backup.vdi
+2026-12-14 01:14:58  Mentési lemez csatolva: DC01-KICSI (SATA, port 1)
+2026-12-14 01:14:59  DC01-KICSI : üres DVD-meghajtó hozzáadva (SATA, port 3)
+2026-12-14 01:14:59  DC01-KICSI : üres DVD-meghajtó hozzáadva (SATA, port 4)
+2026-12-14 01:14:59  LNXCL01-KICSI klón most kimarad (-KlonNelkul)
+2026-12-14 01:14:59  DC01-KICSI : 3072 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 01:14:59  CL01-KICSI : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 01:15:00  LNX01-KICSI : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 01:15:00  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 01:15:00  KÉSZ   1. VM-ek létrehozása (00_vm_import) – 244 s, OK importálva: DC01-KICSI, CL01-KICSI, LNX01-KICSI
+2026-12-14 01:15:00  INDUL  2. DC01-KICSI indítása (A fázis: Windows-pár) (várt: ~3 perc)
+2026-12-14 01:15:07  DC01-KICSI elindítva és fut (szabad RAM indítás előtt: 21284 MB, kell: 3584 MB)
+2026-12-14 01:15:07  KÉSZ   2. DC01-KICSI indítása (A fázis: Windows-pár) – 7 s, OK 
+2026-12-14 01:15:07  INDUL  3. DC01-KICSI vendég-előkészítés (Guest Additions) (várt: ~20 perc)
+2026-12-14 01:15:07  DC01-KICSI : nincs Guest Additions – telepítés a konzolon át
+2026-12-14 01:15:08  DC01-KICSI : ISO csatolva (SATA 3/0): C:\Program Files\Oracle\VirtualBox\VBoxGuestAdditions.iso
+2026-12-14 01:15:08  DC01-KICSI : ISO csatolva (SATA 4/0): D:\VMs\kicsi\tmp\nt_win_boot.iso
+2026-12-14 01:15:08  DC01-KICSI : várakozás a bejelentkező képernyőre (240 s)
+2026-12-14 01:19:08  DC01-KICSI : 1. próba – belépés (Ctrl+Alt+Del, jelszó), Futtatás ablak, nts.cmd
+2026-12-14 01:22:33     ... várakozás: DC01-KICSI Guest Additions (telepítés + újraindítás) (61 / 480 s)
+2026-12-14 01:23:34     ... várakozás: DC01-KICSI Guest Additions (telepítés + újraindítás) (122 / 480 s)
+2026-12-14 01:24:25  KÉSZ   3. DC01-KICSI vendég-előkészítés (Guest Additions) – 558 s, OK Guest Additions telepítve (1. próba)
+2026-12-14 01:24:25  INDUL  6. Szkriptek bemásolása: DC01-KICSI (várt: ~5 perc)
+2026-12-14 01:24:48  KÉSZ   6. Szkriptek bemásolása: DC01-KICSI – 23 s, OK windows + adatbazis
+2026-12-14 01:24:48  INDUL  8. Telepítés indítása: DC01-KICSI 00_telepites_mind (várt: ~2 perc)
+2026-12-14 01:25:03  KÉSZ   8. Telepítés indítása: DC01-KICSI 00_telepites_mind – 15 s, OK DC01-KICSI 00_telepites_mind elindult
+2026-12-14 01:25:03  INDUL  10. DC01-KICSI 00_telepites_mind befejezése (várt: ~60 perc)
+2026-12-14 01:26:37     ... várakozás: DC01-KICSI 00_telepites_mind (94 / 7200 s)
+2026-12-14 01:28:12     ... várakozás: DC01-KICSI 00_telepites_mind (189 / 7200 s)
+2026-12-14 01:29:34     ... várakozás: DC01-KICSI 00_telepites_mind (271 / 7200 s)
+2026-12-14 01:31:43     ... várakozás: DC01-KICSI 00_telepites_mind (400 / 7200 s)
+2026-12-14 01:33:17     ... várakozás: DC01-KICSI 00_telepites_mind (494 / 7200 s)
+2026-12-14 01:34:44     ... várakozás: DC01-KICSI 00_telepites_mind (581 / 7200 s)
+2026-12-14 01:36:11     ... várakozás: DC01-KICSI 00_telepites_mind (668 / 7200 s)
+2026-12-14 01:37:47     ... várakozás: DC01-KICSI 00_telepites_mind (764 / 7200 s)
+2026-12-14 01:39:14     ... várakozás: DC01-KICSI 00_telepites_mind (851 / 7200 s)
+2026-12-14 01:40:43     ... várakozás: DC01-KICSI 00_telepites_mind (940 / 7200 s)
+2026-12-14 01:42:28  KÉSZ   10. DC01-KICSI 00_telepites_mind befejezése – 1045 s, OK KESZ
+2026-12-14 01:42:28  INDUL  11. CL01-KICSI indítása, 07_cl01_join (várt: ~20 perc)
+2026-12-14 01:42:35  CL01-KICSI elindítva és fut (szabad RAM indítás előtt: 17931 MB, kell: 2048 MB)
+2026-12-14 01:45:53  CL01-KICSI 07_cl01_join kimenet (Rc=-1):
+a parancs nem indult el (nincs jelölőfájl; guestcontrol kód: 0): WARNING: The changes will take effect after you restart the computer DESKTOP-4NREFD3.
+Bel�ptetve: CL01 -> nordtech.local (OU=Szamitogepek,OU=NordTech,DC=nordtech,DC=local). �jraind�t�s...
+�jraind�t�s ut�n a GPO feltelep�ti a Chrome-ot (ellen�rz�s: gpresult /r).
+
+NT_RC=0
+2026-12-14 01:47:05  KÉSZ   11. CL01-KICSI indítása, 07_cl01_join – 276 s, OK CL01 a nordtech.local tagja
+2026-12-14 01:47:05  INDUL  12. CL01-KICSI Chrome a GPO-ból, nyomtató (várt: ~15 perc)
+2026-12-14 01:48:41     ... várakozás: Chrome a CL01-KICSI-en (97 / 2400 s)
+2026-12-14 01:50:08     ... várakozás: Chrome a CL01-KICSI-en (183 / 2400 s)
+2026-12-14 01:51:24     ... várakozás: Chrome a CL01-KICSI-en (259 / 2400 s)
+2026-12-14 01:52:56  KÉSZ   12. CL01-KICSI Chrome a GPO-ból, nyomtató – 351 s, OK chrome.exe megvan, NT-Nyomtato beállítva
+2026-12-14 01:52:56  INDUL  12/b. Tesztek: Windows-oldal (DC01-KICSI + CL01-KICSI) (várt: ~5 perc)
+2026-12-14 01:57:35  02_tesztek (Windows) kimenete (kód: 0):
+Előfeltételek rendben (Windows): a VM-ek futnak, életjel OK, guestcontrol és SSH válaszol.
+PASS  T101 legalább 6 AD-felhasználó a NordTech OU-ban, csoporttagság
+PASS  T101 tartományi belépés a CL01-en (kovacs.anna)
+PASS  T102 a CL01 DHCP-címe (split-scope: DC01 .100–.179 vagy LNX01/Kea .180–.199)
+PASS  T102 DHCP-hatókör a DC01-en (aktív, .100–.179)
+PASS  T103 DNS-feloldás a CL01-ről (AD-zóna, PTR, külső név)
+ATHELYEZVE  T103 www.nordtech.hu feloldása a DC01 feltételes továbbítóján át (az LNX01 BIND-je kell hozzá) – a kereszt-fázisban ellenőrizve (a szerverekről)
+PASS  T104 HTTP/HTTPS a CL01-ről (IIS intranet)
+ATHELYEZVE  T104 https://www.nordtech.hu/ 200 és http -> 301 (az LNX01 Apache-ja kell hozzá) – a kereszt-fázisban ellenőrizve (a szerverekről)
+PASS  T105 szabo.eva (Pénzügy) ír a Penzugy és Kozos megosztásba, visszaolvasással
+PASS  T105 kovacs.anna (Iroda) a Penzugy-be nem ír, a Kozos-ba igen
+PASS  T106 nyomtatás az NT-Nyomtato-ra (port: \\DC01\NT-Nyomtato, kovacs.anna)
+PASS  T106 a feladat kinyomtatva: a jelölő a DC01 .prn fájljában, 307-es esemény, üres sor
+PASS  T107 Windows Server Backup: napi 21:00, cél a MENTES kötet
+PASS  T108 Chrome a GPO-ból a CL01-en
+PASS  T109 Frissítési szabályzat: nincs automatikus Windows Update (DC01-KICSI, NoAutoUpdate = 1)
+PASS  T109 Frissítési szabályzat: nincs automatikus Windows Update (CL01-KICSI, NoAutoUpdate = 1)
+Windows: OSSZESITES: minden teszt PASS (ATHELYEZVE a kereszt-fázisba: 2) -> D:\mestermunka-main\teszt_kimenetek\vegleges-KICSI_windows_T101-T108.txt
+EREDMÉNY: minden teszt PASS (Windows-oldal)
+2026-12-14 01:57:35  KÉSZ   12/b. Tesztek: Windows-oldal (DC01-KICSI + CL01-KICSI) – 280 s, OK 14 PASS / 0 FAIL, ATHELYEZVE: 2 – vegleges-KICSI_windows_T101-T108.txt
+2026-12-14 01:57:35  INDUL  12/c. Windows-pár mentett állapotba (várt: ~3 perc)
+2026-12-14 01:57:59  KÉSZ   12/c. Windows-pár mentett állapotba – 24 s, OK CL01-KICSI mentve, DC01-KICSI mentve – szabad RAM: 19387 MB
+2026-12-14 01:57:59  INDUL  2/b. LNX01-KICSI indítása (B fázis: Linux-pár) (várt: ~3 perc)
+2026-12-14 01:58:07  LNX01-KICSI elindítva és fut (szabad RAM indítás előtt: 20166 MB, kell: 2048 MB)
+2026-12-14 01:58:07  KÉSZ   2/b. LNX01-KICSI indítása (B fázis: Linux-pár) – 8 s, OK 
+2026-12-14 01:58:07  INDUL  4. LNX01-KICSI vendég-előkészítés (SSH) (várt: ~15 perc)
+2026-12-14 01:58:12  LNX01-KICSI : friss gép, még nincs SSH: rendszerindulás kivárása (legfeljebb 240 s, nem hiba), utána konzolos előkészítés
+2026-12-14 01:59:23     ... várakozás: LNX01-KICSI SSH (indulás) (71 / 240 s)
+2026-12-14 02:00:24     ... várakozás: LNX01-KICSI SSH (indulás) (131 / 240 s)
+2026-12-14 02:01:24     ... várakozás: LNX01-KICSI SSH (indulás) (192 / 240 s)
+2026-12-14 02:02:25  LNX01-KICSI : az SSH nem felel (friss gépen várt) – vendég-előkészítés következik
+2026-12-14 02:02:25  LNX01-KICSI : SSH nem érhető el – openssh-server + kulcs telepítése a konzolon át
+2026-12-14 02:02:25  LNX01-KICSI : ISO csatolva (IDE 1/0): D:\VMs\kicsi\tmp\nt_linux_boot.iso
+2026-12-14 02:02:25  LNX01-KICSI : 1. próba – belépés a tty3-on
+2026-12-14 02:04:40  KÉSZ   4. LNX01-KICSI vendég-előkészítés (SSH) – 393 s, OK SSH telepítve (1. próba)
+2026-12-14 02:04:40  INDUL  5. LNXCL01-KICSI klón (ha hiányzik) (várt: ~10 perc)
+2026-12-14 02:04:49  DC01-KICSI már létezik – import kihagyva
+2026-12-14 02:04:49  CL01-KICSI már létezik – import kihagyva
+2026-12-14 02:04:49  LNX01-KICSI már létezik – import kihagyva
+2026-12-14 02:04:50  LNXCL01-KICSI klón létrehozva
+2026-12-14 02:04:50  NT-NAT-KICSI DHCP-szerver újraindítva a fix címek miatt (nem futott: VBoxManage.exe: error: Failed to restart the server
+VBoxManage.exe: error: not running
+VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component DHCPServerWrap, interface IDHCPServer, callee IUnknown)
+2026-12-14 02:04:50  DC01-KICSI mentett állapotban – RAM/vCPU változatlan
+2026-12-14 02:04:51  CL01-KICSI mentett állapotban – RAM/vCPU változatlan
+2026-12-14 02:04:51  LNX01-KICSI : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 02:04:51  LNXCL01-KICSI : 1024 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 02:04:51  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 02:04:57  LNX01-KICSI elindítva és fut (szabad RAM indítás előtt: 21376 MB, kell: 2048 MB)
+2026-12-14 02:05:26  KÉSZ   5. LNXCL01-KICSI klón (ha hiányzik) – 46 s, OK klón létrehozva
+2026-12-14 02:05:26  INDUL  7. Szkriptek bemásolása: LNX01-KICSI (várt: ~3 perc)
+2026-12-14 02:05:31  KÉSZ   7. Szkriptek bemásolása: LNX01-KICSI – 5 s, OK linux + adatbazis
+2026-12-14 02:05:31  INDUL  8/b. Telepítés indítása: LNX01-KICSI 00_mind.sh (várt: ~2 perc)
+2026-12-14 02:05:33  KÉSZ   8/b. Telepítés indítása: LNX01-KICSI 00_mind.sh – 2 s, OK mkdir -p /var/log/nordtech && n=$(cat /var/log/nordtech/allapot.txt 2>/dev/null | wc -l) && echo $n > /var/log/nordtech/indito_kezdet.txt && cd /home/rendszergazda/mestermunka-main/forraskod/linux && { nohup setsid bash 00_mind.sh > /var/log/nordtech/indito_00_mind.log 2>&1 < /dev/null & } && echo inditva 00_mind.sh elindult
+2026-12-14 02:05:33  INDUL  9. LNX01-KICSI 00_mind.sh befejezése (várt: ~20 perc)
+2026-12-14 02:06:47     ... várakozás: LNX01-KICSI 00_mind.sh (74 / 3600 s)
+2026-12-14 02:07:59     ... várakozás: LNX01-KICSI 00_mind.sh (146 / 3600 s)
+2026-12-14 02:09:07     ... várakozás: LNX01-KICSI 00_mind.sh (214 / 3600 s)
+2026-12-14 02:09:30  KÉSZ   9. LNX01-KICSI 00_mind.sh befejezése – 237 s, OK mind KESZ
+2026-12-14 02:09:30  INDUL  13. LNXCL01-KICSI indítása, 00_kliens_lnxcl01.sh (várt: ~10 perc)
+2026-12-14 02:09:37  LNXCL01-KICSI elindítva és fut (szabad RAM indítás előtt: 19429 MB, kell: 1536 MB)
+2026-12-14 02:10:12  LNXCL01-KICSI : SSH már működik
+2026-12-14 02:10:56  KÉSZ   13. LNXCL01-KICSI indítása, 00_kliens_lnxcl01.sh – 86 s, OK 2026-12-14 02:10:56  KÉSZ: lnxcl01 (10.1.100.30), SSH fut. Következő: az LNX01-en  bash ansible/futtatas.sh
+2026-12-14 02:10:56  INDUL  14. Ansible (LNX01-KICSI -> LNXCL01-KICSI) (várt: ~5 perc)
+2026-12-14 02:13:41  KÉSZ   14. Ansible (LNX01-KICSI -> LNXCL01-KICSI) – 166 s, OK lnxcl01                    : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+2026-12-14 02:13:41  INDUL  15. Tesztek: Linux-oldal (LNX01-KICSI + LNXCL01-KICSI) (várt: ~15 perc)
+2026-12-14 02:13:58  02_tesztek (Linux) kimenete (kód: 0):
+Előfeltételek rendben (Linux): a VM-ek futnak, életjel OK, guestcontrol és SSH válaszol.
+PASS  legalább 6 felhasználó az LDAP-ban
+PASS  kovacs.anna hitelesítése (ldapwhoami)
+PASS  kea-dhcp4-server fut
+PASS  a Kea tartománya 10.1.100.180–199
+PASS  DHCPOFFER a 10.1.100.20-tól (Kea; legfeljebb 6 DISCOVER az LNXCL01-ről)
+PASS  www.nordtech.hu -> 10.1.100.20
+ATHELYEZVE  T103 intranet.nordtech.local -> 10.1.100.10 (továbbítás a DC01-re) – a kereszt-fázisban ellenőrizve (a szerverekről)
+PASS  fordított keresés 10.1.100.20
+PASS  külső név (ubuntu.com) feloldása
+PASS  http -> 301 átirányítás https-re
+PASS  https -> 200 és NordTech oldal
+PASS  feltöltés helyes jelszóval
+PASS  rossz jelszó elutasítva
+PASS  PDF nyomtató elérhető
+PASS  nyomtatás -> PDF fájl készül
+PASS  cron-bejegyzés megvan
+PASS  mentő job RC 0
+PASS  a mai archívumban benne van az LDIF
+PASS  a csomagok fent vannak (htop curl ldap-utils smbclient cups-client)
+PASS  LNX01: apt-daily / apt-daily-upgrade időzítő maszkolva és áll
+PASS  LNX01: 20auto-upgrades = 0 (csomaglista és frissítés)
+PASS  LNXCL01: időzítők maszkolva, 20auto-upgrades = 0
+PASS  slapd kea named apache2 smbd cups ssh aktív
+OSSZESITES: minden teszt PASS (ATHELYEZVE a kereszt-fázisba: 1)
+Linux: RC 0 -> D:\mestermunka-main\teszt_kimenetek\vegleges-KICSI_linux_T101-T108.txt
+EREDMÉNY: minden teszt PASS (Linux-oldal)
+2026-12-14 02:13:58  KÉSZ   15. Tesztek: Linux-oldal (LNX01-KICSI + LNXCL01-KICSI) – 17 s, OK 22 PASS / 0 FAIL, ATHELYEZVE: 1 – vegleges-KICSI_linux_T101-T108.txt
+2026-12-14 02:13:58  INDUL  15/b. LNXCL01-KICSI mentett állapotba (várt: ~2 perc)
+2026-12-14 02:14:02  KÉSZ   15/b. LNXCL01-KICSI mentett állapotba – 4 s, OK LNXCL01-KICSI mentve – szabad RAM: 19040 MB
+2026-12-14 02:14:02  INDUL  15/c. Kereszt-fázis: DC01-KICSI visszatöltése (LNX01-KICSI fut) (várt: ~5 perc)
+2026-12-14 02:14:15  DC01-KICSI elindítva és fut (szabad RAM indítás előtt: 19059 MB, kell: 3584 MB)
+2026-12-14 02:15:27     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (72 / 600 s)
+2026-12-14 02:16:32     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (136 / 600 s)
+2026-12-14 02:17:37     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (201 / 600 s)
+2026-12-14 02:18:41     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (265 / 600 s)
+2026-12-14 02:19:45     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (330 / 600 s)
+2026-12-14 02:20:50     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (394 / 600 s)
+2026-12-14 02:21:54     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (459 / 600 s)
+2026-12-14 02:22:59     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (523 / 600 s)
+2026-12-14 02:24:03     ... várakozás: DC01-KICSI guestcontrol (visszatöltés után) (588 / 600 s)
+2026-12-14 02:24:18  HIBA   15/c. Kereszt-fázis: DC01-KICSI visszatöltése (LNX01-KICSI fut) – 616 s: időtúllépés (600 s): DC01-KICSI guestcontrol (visszatöltés után)
+2026-12-14 02:24:18         hely: 240. sor: throw "időtúllépés ($Mp s): $Mi"
+at Wait-Ig, D:\mestermunka-main\mestermunka-main\forraskod\virtualbox\01_telepites_indito.ps1: line 240
+at <ScriptBlock>, D:\mestermunka-main\mestermunka-main\forraskod\virtualbox\01_telepites_indito.ps1: line 790
+at Invoke-Lepes, D:\mestermunka-main\mestermunka-main\forraskod\virtualbox\01_telepites_indito.ps1: line 143
+at <ScriptBlock>, D:\mestermunka-main\mestermunka-main\forraskod\virtualbox\01_telepites_indito.ps1: line 788
+2026-12-14 02:24:18  Az automatikus frissítés tiltva MARAD (a futás hibával szakadt meg; félkész telepítésre ne induljon frissítés)
+2026-12-14 02:24:19  ZÁRÓ ÁLLAPOT: DC01-KICSI=running, CL01-KICSI=saved, LNX01-KICSI=running, LNXCL01-KICSI=saved; szabad RAM: 15906 MB
+2026-12-14 02:24:19  ÖSSZESÍTÉS
+
+Lepes                                                                       Ido    Eredmeny                                                                                                                                 
+-----                                                                       ---    --------                                                                                                                                 
+1. VM-ek létrehozása (00_vm_import)                                         244 s  OK importálva: DC01-KICSI, CL01-KICSI, LNX01-KICSI                                                                                       
+2. DC01-KICSI indítása (A fázis: Windows-pár)                               7 s    OK                                                                                                                                       
+3. DC01-KICSI vendég-előkészítés (Guest Additions)                          558 s  OK Guest Additions telepítve (1. próba)                                                                                                  
+6. Szkriptek bemásolása: DC01-KICSI                                         23 s   OK windows + adatbazis                                                                                                                   
+8. Telepítés indítása: DC01-KICSI 00_telepites_mind                         15 s   OK DC01-KICSI 00_telepites_mind elindult                                                                                                 
+10. DC01-KICSI 00_telepites_mind befejezése                                 1045 s OK KESZ                                                                                                                                  
+11. CL01-KICSI indítása, 07_cl01_join                                       276 s  OK CL01 a nordtech.local tagja                                                                                                           
+12. CL01-KICSI Chrome a GPO-ból, nyomtató                                   351 s  OK chrome.exe megvan, NT-Nyomtato beállítva                                                                                              
+12/b. Tesztek: Windows-oldal (DC01-KICSI + CL01-KICSI)                      280 s  OK 14 PASS / 0 FAIL, ATHELYEZVE: 2 – vegleges-KICSI_windows_T101-T108.txt                                                                
+12/c. Windows-pár mentett állapotba                                         24 s   OK CL01-KICSI mentve, DC01-KICSI mentve – szabad RAM: 19387 MB                                                                           
+2/b. LNX01-KICSI indítása (B fázis: Linux-pár)                              8 s    OK                                                                                                                                       
+4. LNX01-KICSI vendég-előkészítés (SSH)                                     393 s  OK SSH telepítve (1. próba)                                                                                                              
+5. LNXCL01-KICSI klón (ha hiányzik)                                         46 s   OK klón létrehozva                                                                                                                       
+7. Szkriptek bemásolása: LNX01-KICSI                                        5 s    OK linux + adatbazis                                                                                                                     
+8/b. Telepítés indítása: LNX01-KICSI 00_mind.sh                             2 s    OK mkdir -p /var/log/nordtech && n=$(cat /var/log/nordtech/allapot.txt 2>/dev/null | wc -l) && echo $n > /var/log/nordtech/indito_kezdet.
+                                                                                   txt && cd /home/rendszergazda/mestermunka-main/forraskod/linux && { nohup setsid bash 00_mind.sh > /var/log/nordtech/indito_00_mind.log 2
+                                                                                   >&1 < /dev/null & } && echo inditva 00_mind.sh elindult                                                                                  
+9. LNX01-KICSI 00_mind.sh befejezése                                        237 s  OK mind KESZ                                                                                                                             
+13. LNXCL01-KICSI indítása, 00_kliens_lnxcl01.sh                            86 s   OK 2026-12-14 02:10:56  KÉSZ: lnxcl01 (10.1.100.30), SSH fut. Következő: az LNX01-en  bash ansible/futtatas.sh                           
+14. Ansible (LNX01-KICSI -> LNXCL01-KICSI)                                  166 s  OK lnxcl01                    : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0                    
+15. Tesztek: Linux-oldal (LNX01-KICSI + LNXCL01-KICSI)                      17 s   OK 22 PASS / 0 FAIL, ATHELYEZVE: 1 – vegleges-KICSI_linux_T101-T108.txt                                                                  
+15/b. LNXCL01-KICSI mentett állapotba                                       4 s    OK LNXCL01-KICSI mentve – szabad RAM: 19040 MB                                                                                           
+15/c. Kereszt-fázis: DC01-KICSI visszatöltése (LNX01-KICSI fut)             616 s  HIBA: időtúllépés (600 s): DC01-KICSI guestcontrol (visszatöltés után)                                                                   
+15/d. Tesztek: kereszt-ellenőrzés a szerverekről (DC01-KICSI + LNX01-KICSI) -      KIMARADT                                                                                                                                 
+16. Automatikus frissítés visszaengedése (Linux + Windows)                  -      KIMARADT                                                                                                                                 
+
+
+
+2026-12-14 02:24:19  EREDMÉNY: HIBA (részletek fent)

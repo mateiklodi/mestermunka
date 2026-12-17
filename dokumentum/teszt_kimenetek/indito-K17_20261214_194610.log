@@ -1,0 +1,22 @@
+﻿2026-12-14 19:46:10  NordTech telepítő indító – profil: Kicsi, gyökér: D:\mestermunka-main\profil_munka, VM-ek: DC01-K17 LNX01-K17 CL01-K17 LNXCL01-K17, napló: D:\mestermunka-main\teszt_kimenetek\indito-K17_20261214_194610.log, konzol: D:\mestermunka-main\teszt_kimenetek\konzol-K17_20261214_194609.txt
+2026-12-14 19:46:10  FIGYELMEZTETÉS: az előző futás (indito-K17_20261214_193641.log, utolsó sor: 19:45:28) EREDMÉNY-sor nélkül szakadt meg (leállították vagy összeomlott)
+2026-12-14 19:46:10  INDUL  1. VM-ek létrehozása (00_vm_import) (várt: ~30 perc)
+2026-12-14 19:46:11  DC01-K17 már létezik – import kihagyva
+2026-12-14 19:46:11  CL01-K17 már létezik – import kihagyva
+2026-12-14 19:46:11  LNX01-K17 már létezik – import kihagyva
+2026-12-14 19:46:19  LNXCL01-K17 klón most kimarad (-KlonNelkul)
+2026-12-14 19:46:20  DC01-K17 : 3072 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 19:46:20  CL01-K17 fut – RAM/vCPU változatlan
+2026-12-14 19:46:20  LNX01-K17 : 1536 MB RAM, 1 vCPU (profil: Kicsi)
+2026-12-14 19:46:20  KÉSZ. Következő: 01_telepites_indito.ps1 (vendég-előkészítés, szkriptek bemásolása, telepítés)
+
+2026-12-14 19:46:20  KÉSZ   1. VM-ek létrehozása (00_vm_import) – 10 s, OK minden VM megvolt
+2026-12-14 19:46:20  LNX01-K17 nem fut
+2026-12-14 19:46:20  INDUL  2. DC01-K17 indítása (A fázis: Windows-pár) (várt: ~3 perc)
+2026-12-14 19:46:27  DC01-K17 elindítva és fut (szabad RAM indítás előtt: 18100 MB, kell: 3584 MB)
+2026-12-14 19:46:27  KÉSZ   2. DC01-K17 indítása (A fázis: Windows-pár) – 7 s, OK 
+2026-12-14 19:46:27  INDUL  3. DC01-K17 vendég-előkészítés (Guest Additions) (várt: ~20 perc)
+2026-12-14 19:46:27  DC01-K17 : nincs Guest Additions – telepítés a konzolon át
+2026-12-14 19:46:27  DC01-K17 : ISO csatolva (SATA 3/0): D:\VirtualBox\VBoxGuestAdditions.iso
+2026-12-14 19:46:27  DC01-K17 : ISO csatolva (SATA 4/0): D:\VMs\k17\tmp\nt_win_boot.iso
+2026-12-14 19:46:27  DC01-K17 : várakozás a bejelentkező képernyőre (240 s)
