@@ -1,0 +1,26 @@
+! ==== ISP (2911) – internetszolgaltato szimulacio, generalva ====
+hostname ISP
+no ip domain-lookup
+enable secret Cisco123!
+ipv6 unicast-routing
+interface GigabitEthernet0/0
+ description -> R-HQ
+ ip address 203.0.113.1 255.255.255.252
+ ipv6 address 2001:db8:face:1::1/64
+ no shutdown
+ exit
+interface GigabitEthernet0/2
+ description -> R-DEB
+ ip address 198.51.100.1 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description -> INTERNET-SRV 8.8.8.8
+ ip address 8.8.8.1 255.255.255.0
+ no shutdown
+ exit
+
+! ---- Statikus utak a ceg publikus blokkjai fele ----
+ip route 203.0.113.32 255.255.255.240 203.0.113.2
+end
+write memory
