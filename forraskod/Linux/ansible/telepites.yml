@@ -1,0 +1,35 @@
+---
+# =============================================================================
+# telepites.yml – Automatizált szoftvertelepítés SSH-n keresztül
+# Vezérlő: LNX01 (10.1.100.20)  →  Cél: LNXCL01 (10.1.100.30)
+# Az Ansible ügynök nélküli: a célgépre csak SSH és Python kell.
+# =============================================================================
+- name: NordTech Linux kliens szoftvertelepítés
+  hosts: linux_kliensek
+  become: true                       # sudo jogosultsággal fut a célgépen
+  vars:
+    csomagok:                        # ezeket a programokat telepíti
+      - htop                         # folyamatfigyelő
+      - curl                         # HTTP(S) teszteléshez
+      - ldap-utils                   # LDAP lekérdezés (ldapsearch)
+      - smbclient                    # Samba megosztás elérése
+      - cups-client                  # nyomtatás a szerver CUPS-ára
+  tasks:
+    - name: Csomaglista frissítése
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Csomagok telepítése
+      ansible.builtin.apt:
+        name: "{{ csomagok }}"
+        state: present
+
+    - name: Ellenőrzés – telepített verziók lekérdezése
+      ansible.builtin.command: dpkg-query -W {{ csomagok | join(' ') }}
+      register: verziok
+      changed_when: false
+
+    - name: Eredmény kiírása
+      ansible.builtin.debug:
+        var: verziok.stdout_lines
