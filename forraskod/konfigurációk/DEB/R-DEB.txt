@@ -1,0 +1,93 @@
+! --- ELOSZOR (IPsec-hez kell a security licenc), majd: end, write memory, reload ---
+! license boot module c2900 technology-package securityk9
+! ==== R-DEB (2911) – generálva: generate.py, NE szerkeszd kézzel ====
+! Beillesztés: enable -> configure terminal -> másold be -> end -> write memory
+hostname R-DEB
+no ip domain-lookup
+enable secret Cisco123!
+service password-encryption
+banner motd #Csak jogosult felhasznaloknak! NordTech Kft.#
+ip domain-name nordtech.local
+username admin privilege 15 secret Admin123!
+! SSH (vty csak SSH, csak a management halobol - ACL 10)
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.1.99.0 0.0.0.255
+line console 0
+ password Konzol123!
+ login
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+ exit
+
+ipv6 unicast-routing
+
+! ---- VPN: site-to-site IPsec, amely a GRE alagutat titkositja ----
+crypto isakmp policy 10
+ encryption aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+ exit
+crypto isakmp key NordTechVPN2026 address 203.0.113.2
+crypto ipsec transform-set NT-TS esp-aes 256 esp-sha-hmac
+ip access-list extended VPN-GRE
+ permit gre host 198.51.100.2 host 203.0.113.2
+ exit
+crypto map NT-MAP 10 ipsec-isakmp
+ set peer 203.0.113.2
+ set transform-set NT-TS
+ match address VPN-GRE
+ exit
+
+interface GigabitEthernet0/0
+ description -> ISP
+ ip address 198.51.100.2 255.255.255.252
+ ip nat outside
+ crypto map NT-MAP
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description LAN Debrecen
+ ip address 10.3.10.1 255.255.255.0
+ ip nat inside
+ no shutdown
+ exit
+
+! ---- GRE alagut (az IPsec titkositja, rajta fut az OSPF) ----
+interface Tunnel0
+ ip address 172.16.100.2 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 203.0.113.2
+ exit
+
+! ---- DHCP a routeren ----
+ip dhcp excluded-address 10.3.10.1 10.3.10.20
+ip dhcp pool DEB-LAN
+ network 10.3.10.0 255.255.255.0
+ default-router 10.3.10.1
+ dns-server 10.1.100.10
+ domain-name nordtech.local
+ exit
+
+! ---- Dinamikus forgalomiranyitas: OSPFv2 ----
+router ospf 1
+ router-id 5.5.5.5
+ network 10.3.10.1 0.0.0.0 area 0
+ network 172.16.100.2 0.0.0.0 area 0
+ passive-interface GigabitEthernet0/1
+ exit
+
+! ---- Statikus forgalomiranyitas: alapertelmezett ut az ISP fele ----
+ip route 0.0.0.0 0.0.0.0 198.51.100.1
+
+! ---- NAT: PAT (overload) a kulso interfesz cimere ----
+access-list 1 permit 10.3.10.0 0.0.0.255
+ip nat inside source list 1 interface GigabitEthernet0/0 overload
+
+end
+write memory
