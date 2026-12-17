@@ -1,0 +1,251 @@
+# NordTech Kft. – hálózati "adatbázis" (egyetlen igazságforrás)
+# Ebből generálja a forraskod/python/generate.py az összes eszközkonfigot,
+# és ebből dolgoznak a szerver-szkriptek is. Módosítás után: python generate.py
+
+global:
+  company: NordTech Kft.
+  domain: nordtech.local          # Active Directory (Windows)
+  public_domain: nordtech.hu      # bind9 + Apache (Linux)
+  enable_secret: Cisco123!        # vizsga-demó jelszó, dokumentálva
+  admin_user: admin
+  admin_secret: Admin123!
+  console_password: Konzol123!
+  banner: "Csak jogosult felhasznaloknak! NordTech Kft."
+  ospf_process: 1
+  ipsec_psk: NordTechVPN2026
+  ppp_chap_password: PppChap123!
+  mgmt_acl_net: 10.1.99.0 0.0.0.255   # VTY csak innen (ACL 10)
+
+sites:
+  HQ:   {name: "Budapest - Kozpont", id: 1}
+  GYOR: {name: "Gyor - Gyartouzem", id: 2}
+  DEB:  {name: "Debrecen - Iroda",  id: 3}
+
+vlans:   # HQ VLAN-ok
+  - {id: 10,  name: IRODA,      net: 10.1.10.0,  mask: 255.255.255.0, v6: "2001:db8:acad:110::/64", hsrp_active: MLS1, dhcp: true}
+  - {id: 20,  name: PENZUGY,    net: 10.1.20.0,  mask: 255.255.255.0, v6: "2001:db8:acad:120::/64", hsrp_active: MLS2, dhcp: true}
+  - {id: 30,  name: WIFI,       net: 10.1.30.0,  mask: 255.255.255.0, v6: null,                     hsrp_active: MLS1, dhcp: true}
+  - {id: 99,  name: MANAGEMENT, net: 10.1.99.0,  mask: 255.255.255.0, v6: null,                     hsrp_active: MLS1, dhcp: false}
+  - {id: 254, name: ASA-TRANZIT,net: 10.1.254.0, mask: 255.255.255.248, v6: null,                   hsrp_active: MLS1, dhcp: false}
+  - {id: 999, name: PARKOLO,    net: null}
+
+# HSRP: VIP = .1, MLS1 = .2, MLS2 = .3 minden SVI-n; IPv6: MLS1 ::2, MLS2 ::3 (a PT 3650 nem küld RA-t, ezért a HQ PC-k statikus IPv6-ot kapnak; átjáró ::2 / ::3)
+
+nat:
+  pool_name: NT-POOL
+  pool_start: 203.0.113.33
+  pool_end: 203.0.113.39
+  pool_mask: 255.255.255.240
+  inside_nets:                   # ACL 1 – dinamikus NAT
+    - 10.1.10.0 0.0.0.255
+    - 10.1.20.0 0.0.0.255
+    - 10.1.30.0 0.0.0.255
+    - 10.2.10.0 0.0.0.255
+  static:
+    - {inside: 10.1.100.10, outside: 203.0.113.40, desc: "SRV-WIN web"}
+
+wifi:
+  ssid: NordTech-WiFi
+  security: WPA2-PSK
+  psk: NordTechWifi2026
+
+devices:
+  # ---------------- ISP (internet szimuláció) ----------------
+  ISP:
+    model: "2911"
+    role: isp
+    interfaces:
+      - {name: GigabitEthernet0/0, ip: 203.0.113.1,  mask: 255.255.255.252, v6: "2001:db8:face:1::1/64", desc: "-> R-HQ"}
+      - {name: GigabitEthernet0/2, ip: 198.51.100.1, mask: 255.255.255.252, desc: "-> R-DEB"}
+      - {name: GigabitEthernet0/1, ip: 8.8.8.1,      mask: 255.255.255.0,   desc: "-> INTERNET-SRV 8.8.8.8"}
+    static_routes:
+      - {net: 203.0.113.32, mask: 255.255.255.240, nh: 203.0.113.2, desc: "NordTech NAT blokk"}
+
+  # ---------------- HQ ----------------
+  R-HQ:
+    model: "2911"
+    role: router
+    site: HQ
+    router_id: 1.1.1.1
+    modules: [HWIC-2T]
+    security_license: true
+    interfaces:
+      - {name: GigabitEthernet0/0, ip: 203.0.113.2, mask: 255.255.255.252, v6: "2001:db8:face:1::2/64", desc: "-> ISP", nat: outside, crypto_map: true}
+      - {name: GigabitEthernet0/1, ip: 10.1.255.1,  mask: 255.255.255.252, v6: link-local, desc: "-> MLS1", nat: inside, ospf: true}
+      - {name: GigabitEthernet0/2, ip: 10.1.255.5,  mask: 255.255.255.252, v6: link-local, desc: "-> MLS2", nat: inside, ospf: true}
+      - {name: Serial0/3/0, ip: 172.16.0.1, mask: 255.255.255.252, v6: "2001:db8:acad:f001::1/64", desc: "WAN PPP -> R-GYOR", ppp_peer: R-GYOR, clock_rate: 128000, nat: inside, ospf: true}
+    tunnel: {name: Tunnel0, ip: 172.16.100.1, mask: 255.255.255.252, source: GigabitEthernet0/0, destination: 198.51.100.2, desc: "GRE/IPsec -> R-DEB"}
+    ipsec_peer: 198.51.100.2
+    ipsec_local: 203.0.113.2
+    default_route: {nh: 203.0.113.1, v6_nh: "2001:db8:face:1::1"}
+    ospf_default_originate: true
+    nat_router: true
+
+  MLS1:
+    model: "3650-24PS"
+    role: mls
+    site: HQ
+    router_id: 2.2.2.2
+    priority_offset: 0
+    host_octet: 2
+    uplink: {name: GigabitEthernet1/0/1, ip: 10.1.255.2, mask: 255.255.255.252, desc: "-> R-HQ G0/1"}
+    etherchannel: [GigabitEthernet1/0/23, GigabitEthernet1/0/24]
+    trunks: [{name: GigabitEthernet1/0/2, desc: "-> SW-A1 Gi0/1"}]
+    asa_port: {name: GigabitEthernet1/0/3, desc: "-> ASA G1/1 (outside)"}
+    stp_primary: [10, 30, 99, 254]
+    stp_secondary: [20]
+
+  MLS2:
+    model: "3650-24PS"
+    role: mls
+    site: HQ
+    router_id: 3.3.3.3
+    host_octet: 3
+    uplink: {name: GigabitEthernet1/0/1, ip: 10.1.255.6, mask: 255.255.255.252, desc: "-> R-HQ G0/2"}
+    etherchannel: [GigabitEthernet1/0/23, GigabitEthernet1/0/24]
+    trunks: [{name: GigabitEthernet1/0/2, desc: "-> SW-A1 Gi0/2"}]
+    stp_primary: [20]
+    stp_secondary: [10, 30, 99, 254]
+
+  SW-A1:
+    model: "2960-24TT"
+    role: access
+    site: HQ
+    mgmt: {vlan: 99, ip: 10.1.99.11, mask: 255.255.255.0, gw: 10.1.99.1}
+    trunks: [{name: GigabitEthernet0/1, desc: "-> MLS1"}, {name: GigabitEthernet0/2, desc: "-> MLS2"}]
+    access_ports:
+      - {range: "FastEthernet0/1 - 10",  vlan: 10, desc: IRODA}
+      - {range: "FastEthernet0/11 - 20", vlan: 20, desc: PENZUGY}
+      - {range: "FastEthernet0/21",      vlan: 30, desc: "AP WiFi"}
+      - {range: "FastEthernet0/22",      vlan: 99, desc: "Rendszergazda PC (management)"}
+    unused: "FastEthernet0/23 - 24"
+
+  ASA:
+    model: "5506-X"
+    role: asa
+    site: HQ
+    outside: {name: GigabitEthernet1/1, ip: 10.1.254.6, mask: 255.255.255.248, nameif: outside, level: 0}
+    inside:  {name: GigabitEthernet1/2, ip: 10.1.100.1, mask: 255.255.255.0,   nameif: inside,  level: 100}
+    default_gw: 10.1.254.1
+    allow_to_servers:
+      - {proto: tcp, port: 80}
+      - {proto: tcp, port: 443}
+      - {proto: udp, port: 53}
+      - {proto: udp, port: 67}
+      - {proto: tcp, port: 445}
+    servers: [10.1.100.10, 10.1.100.20]
+
+  SW-SRV:
+    model: "2960-24TT"
+    role: access
+    site: HQ
+    access_ports:
+      - {range: "FastEthernet0/1 - 2", vlan: 100, desc: SZERVEREK}
+      - {range: "GigabitEthernet0/1",  vlan: 100, desc: "-> ASA inside"}
+    unused: "FastEthernet0/3 - 24"
+    vlans_local: [{id: 100, name: SZERVER}]
+
+  # ---------------- GYŐR ----------------
+  R-GYOR:
+    model: "2911"
+    role: router
+    site: GYOR
+    router_id: 4.4.4.4
+    modules: [HWIC-2T]
+    interfaces:
+      - {name: Serial0/3/0, ip: 172.16.0.2, mask: 255.255.255.252, v6: "2001:db8:acad:f001::2/64", desc: "WAN PPP -> R-HQ", ppp_peer: R-HQ, ospf: true}
+      - {name: GigabitEthernet0/0, ip: 10.2.10.1, mask: 255.255.255.0, v6: "2001:db8:acad:210::1/64", desc: "LAN Gyor", ospf: true, passive: true, acl_in: GYOR-VEDELEM}
+    dhcp_pools:
+      - {name: GYOR-LAN, net: 10.2.10.0, mask: 255.255.255.0, gw: 10.2.10.1, dns: 10.1.100.10, exclude: [10.2.10.1, 10.2.10.20]}
+    acl_extended:
+      GYOR-VEDELEM:
+        - "remark Gyor gyartas nem erheti el a Penzugy VLAN-t"
+        - "deny ip 10.2.10.0 0.0.0.255 10.1.20.0 0.0.0.255"
+        - "permit ip any any"
+
+  SW-GYOR:
+    model: "2960-24TT"
+    role: access
+    site: GYOR
+    access_ports:
+      - {range: "FastEthernet0/1 - 23", vlan: 1, desc: GYOR-LAN}
+      - {range: "GigabitEthernet0/1",   vlan: 1, desc: "-> R-GYOR"}
+    unused: "FastEthernet0/24"
+
+  # ---------------- DEBRECEN ----------------
+  R-DEB:
+    model: "2911"
+    role: router
+    site: DEB
+    router_id: 5.5.5.5
+    security_license: true
+    interfaces:
+      - {name: GigabitEthernet0/0, ip: 198.51.100.2, mask: 255.255.255.252, desc: "-> ISP", nat: outside, crypto_map: true}
+      - {name: GigabitEthernet0/1, ip: 10.3.10.1,    mask: 255.255.255.0,   desc: "LAN Debrecen", nat: inside, ospf: true, passive: true}
+    tunnel: {name: Tunnel0, ip: 172.16.100.2, mask: 255.255.255.252, source: GigabitEthernet0/0, destination: 203.0.113.2, desc: "GRE/IPsec -> R-HQ"}
+    ipsec_peer: 203.0.113.2
+    ipsec_local: 198.51.100.2
+    default_route: {nh: 198.51.100.1}
+    pat: {net: "10.3.10.0 0.0.0.255", interface: GigabitEthernet0/0}   # PAT (overload) az internet felé
+    dhcp_pools:
+      - {name: DEB-LAN, net: 10.3.10.0, mask: 255.255.255.0, gw: 10.3.10.1, dns: 10.1.100.10, exclude: [10.3.10.1, 10.3.10.20]}
+
+  SW-DEB:
+    model: "2960-24TT"
+    role: access
+    site: DEB
+    access_ports:
+      - {range: "FastEthernet0/1 - 23", vlan: 1, desc: DEB-LAN}
+      - {range: "GigabitEthernet0/1",   vlan: 1, desc: "-> R-DEB"}
+    unused: "FastEthernet0/24"
+
+# ---------------- Végberendezések (PT) ----------------
+endpoints:
+  - {name: PC-IRODA1,   site: HQ,   port: "SW-A1 Fa0/1",  addr: "DHCP (VLAN 10); IPv6 2001:db8:acad:110::10/64 gw ::2"}
+  - {name: PC-PENZUGY1, site: HQ,   port: "SW-A1 Fa0/11", addr: "DHCP (VLAN 20); IPv6 2001:db8:acad:120::10/64 gw ::3"}
+  - {name: AP-HQ,       site: HQ,   port: "SW-A1 Fa0/21", addr: "SSID NordTech-WiFi"}
+  - {name: PC-ADMIN,    site: HQ,   port: "SW-A1 Fa0/22", addr: 10.1.99.10/24 gw 10.1.99.1}
+  - {name: LAPTOP-WIFI, site: HQ,   port: wireless,       addr: DHCP (VLAN 30)}
+  - {name: SRV-WIN,     site: HQ,   port: "SW-SRV Fa0/1", addr: 10.1.100.10/24 gw 10.1.100.1, services: [DHCP, DNS, HTTP, HTTPS]}
+  - {name: SRV-LNX,     site: HQ,   port: "SW-SRV Fa0/2", addr: 10.1.100.20/24 gw 10.1.100.1, services: [DNS, HTTP, HTTPS]}
+  - {name: PC-GYOR1,    site: GYOR, port: "SW-GYOR Fa0/1", addr: DHCP (R-GYOR)}
+  - {name: PC-DEB1,     site: DEB,  port: "SW-DEB Fa0/1",  addr: DHCP (R-DEB)}
+  - {name: INTERNET-SRV, site: ISP, port: "ISP G0/1",      addr: 8.8.8.8/24 gw 8.8.8.1, services: [HTTP, DNS]}
+
+# ---------------- VM-labor (VirtualBox, belső hálózat: NT-LAN) ----------------
+vm_lab:
+  network: {name: NT-LAN, net: 10.1.100.0/24, gw: 10.1.100.1}
+  vms:
+    DC01:    {os: "Windows Server 2022", ip: 10.1.100.10, ram_mb: 6144, cpus: 1, role: "AD DS, DHCP (.100-.179), DNS, IIS HTTPS, SMB + Print, Windows Server Backup, GPO szoftvertelepites"}
+    LNX01:   {os: "Ubuntu 22.04 LTS", ip: 10.1.100.20, ram_mb: 4096, cpus: 1, role: "OpenLDAP, Kea DHCP (.180-.199), bind9, Apache HTTPS, Samba + CUPS, cron mentes, Ansible"}
+    CL01:    {os: "Windows 10 LTSC x86",  ip: DHCP,        ram_mb: 3072, cpus: 1, role: "tartomanyi kliens, GPO-s telepites celpontja"}
+    LNXCL01: {os: "Ubuntu (LNX01 klon)", ip: 10.1.100.30, ram_mb: 2048, cpus: 1, role: "Linux kliens, Ansible celpontja, LDAP lekerdezes (ldap-utils)"}
+  dhcp:
+    windows_range: [10.1.100.100, 10.1.100.179]
+    linux_range:   [10.1.100.180, 10.1.100.199]
+    dns: [10.1.100.10, 10.1.100.20]
+
+# ---------------- Kábelezés (PT) ----------------
+links:
+  - {a: "ISP G0/0",      b: "R-HQ G0/0",       cable: "Copper Straight-Through"}
+  - {a: "ISP G0/2",      b: "R-DEB G0/0",      cable: "Copper Straight-Through"}
+  - {a: "ISP G0/1",      b: "INTERNET-SRV Fa0", cable: "Copper Straight-Through"}
+  - {a: "R-HQ S0/3/0",   b: "R-GYOR S0/3/0",   cable: "Serial DCE (R-HQ oldalon a DCE vég!)"}
+  - {a: "R-HQ G0/1",     b: "MLS1 Gi1/0/1",    cable: "Copper Straight-Through"}
+  - {a: "R-HQ G0/2",     b: "MLS2 Gi1/0/1",    cable: "Copper Straight-Through"}
+  - {a: "MLS1 Gi1/0/23", b: "MLS2 Gi1/0/23",   cable: "Copper Cross-Over"}
+  - {a: "MLS1 Gi1/0/24", b: "MLS2 Gi1/0/24",   cable: "Copper Cross-Over"}
+  - {a: "MLS1 Gi1/0/2",  b: "SW-A1 Gi0/1",     cable: "Copper Cross-Over"}
+  - {a: "MLS2 Gi1/0/2",  b: "SW-A1 Gi0/2",     cable: "Copper Cross-Over"}
+  - {a: "MLS1 Gi1/0/3",  b: "ASA G1/1",        cable: "Copper Straight-Through"}
+  - {a: "ASA G1/2",      b: "SW-SRV Gi0/1",    cable: "Copper Straight-Through"}
+  - {a: "SW-SRV Fa0/1",  b: "SRV-WIN Fa0",     cable: "Copper Straight-Through"}
+  - {a: "SW-SRV Fa0/2",  b: "SRV-LNX Fa0",     cable: "Copper Straight-Through"}
+  - {a: "SW-A1 Fa0/1",   b: "PC-IRODA1 Fa0",   cable: "Copper Straight-Through"}
+  - {a: "SW-A1 Fa0/11",  b: "PC-PENZUGY1 Fa0", cable: "Copper Straight-Through"}
+  - {a: "SW-A1 Fa0/22",  b: "PC-ADMIN Fa0",    cable: "Copper Straight-Through"}
+  - {a: "SW-A1 Fa0/21",  b: "AP-HQ Port0",     cable: "Copper Straight-Through"}
+  - {a: "R-GYOR G0/0",   b: "SW-GYOR Gi0/1",   cable: "Copper Straight-Through"}
+  - {a: "SW-GYOR Fa0/1", b: "PC-GYOR1 Fa0",    cable: "Copper Straight-Through"}
+  - {a: "R-DEB G0/1",    b: "SW-DEB Gi0/1",    cable: "Copper Straight-Through"}
+  - {a: "SW-DEB Fa0/1",  b: "PC-DEB1 Fa0",     cable: "Copper Straight-Through"}
