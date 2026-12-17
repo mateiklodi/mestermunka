@@ -1,0 +1,47 @@
+! ==== ASA (ASA 5506-X) – hardveres tuzfal a szerver-VLAN elott, generalva ====
+! Beillesztes: enable (jelszo nelkul Enter) -> configure terminal -> bemasolas
+hostname NT-ASA
+enable password Cisco123!
+! gyari DHCP kikapcsolasa a belso oldalon
+no dhcpd enable inside
+no dhcpd address 192.168.1.5-192.168.1.36 inside
+interface GigabitEthernet1/1
+ nameif outside
+ security-level 0
+ ip address 10.1.254.6 255.255.255.248
+ no shutdown
+ exit
+interface GigabitEthernet1/2
+ nameif inside
+ security-level 100
+ ip address 10.1.100.1 255.255.255.0
+ no shutdown
+ exit
+! alapertelmezett ut a HSRP VIP fele
+route outside 0.0.0.0 0.0.0.0 10.1.254.1
+! ---- Csak az engedelyezett szolgaltatasok erhetok el kivulrol ----
+access-list OUTSIDE-IN extended permit tcp any host 10.1.100.10 eq 80
+access-list OUTSIDE-IN extended permit tcp any host 10.1.100.10 eq 443
+access-list OUTSIDE-IN extended permit udp any host 10.1.100.10 eq 53
+access-list OUTSIDE-IN extended permit udp any host 10.1.100.10 eq 67
+access-list OUTSIDE-IN extended permit tcp any host 10.1.100.10 eq 445
+access-list OUTSIDE-IN extended permit tcp any host 10.1.100.20 eq 80
+access-list OUTSIDE-IN extended permit tcp any host 10.1.100.20 eq 443
+access-list OUTSIDE-IN extended permit udp any host 10.1.100.20 eq 53
+access-list OUTSIDE-IN extended permit udp any host 10.1.100.20 eq 67
+access-list OUTSIDE-IN extended permit tcp any host 10.1.100.20 eq 445
+access-list OUTSIDE-IN extended permit icmp any any
+access-group OUTSIDE-IN in interface outside
+! ---- ICMP valaszok visszaengedese (ping teszthez) ----
+class-map inspection_default
+ match default-inspection-traffic
+ exit
+policy-map global_policy
+ class inspection_default
+  inspect icmp
+  inspect dns
+  inspect http
+  exit
+service-policy global_policy global
+end
+write memory

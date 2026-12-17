@@ -1,0 +1,95 @@
+! ==== SW-A1 (2960-24TT) – generálva: generate.py, NE szerkeszd kézzel ====
+! Beillesztés: enable -> configure terminal -> másold be -> end -> write memory
+hostname SW-A1
+no ip domain-lookup
+enable secret Cisco123!
+service password-encryption
+banner motd #Csak jogosult felhasznaloknak! NordTech Kft.#
+ip domain-name nordtech.local
+username admin privilege 15 secret Admin123!
+! SSH (vty csak SSH, csak a management halobol - ACL 10)
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.1.99.0 0.0.0.255
+line console 0
+ password Konzol123!
+ login
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+ exit
+
+spanning-tree mode rapid-pvst
+vlan 10
+ name IRODA
+ exit
+vlan 20
+ name PENZUGY
+ exit
+vlan 30
+ name WIFI
+ exit
+vlan 99
+ name MANAGEMENT
+ exit
+vlan 999
+ name PARKOLO
+ exit
+
+interface range FastEthernet0/1 - 10
+ description IRODA
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range FastEthernet0/11 - 20
+ description PENZUGY
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range FastEthernet0/21
+ description AP WiFi
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range FastEthernet0/22
+ description Rendszergazda PC (management)
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ no shutdown
+ exit
+
+interface GigabitEthernet0/1
+ description -> MLS1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,99
+ exit
+interface GigabitEthernet0/2
+ description -> MLS2
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,99
+ exit
+
+! ---- Nem hasznalt portok lekapcsolva ----
+interface range FastEthernet0/23 - 24
+ switchport access vlan 999
+ shutdown
+ exit
+
+interface Vlan99
+ ip address 10.1.99.11 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 10.1.99.1
+end
+write memory
