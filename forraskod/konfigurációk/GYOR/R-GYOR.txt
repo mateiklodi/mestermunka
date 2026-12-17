@@ -1,0 +1,74 @@
+! ==== R-GYOR (2911) – generálva: generate.py, NE szerkeszd kézzel ====
+! Beillesztés: enable -> configure terminal -> másold be -> end -> write memory
+hostname R-GYOR
+no ip domain-lookup
+enable secret Cisco123!
+service password-encryption
+banner motd #Csak jogosult felhasznaloknak! NordTech Kft.#
+ip domain-name nordtech.local
+username admin privilege 15 secret Admin123!
+! SSH (vty csak SSH, csak a management halobol - ACL 10)
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.1.99.0 0.0.0.255
+line console 0
+ password Konzol123!
+ login
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+ exit
+
+ipv6 unicast-routing
+username R-HQ password PppChap123!
+
+! ---- Biztonsag: kiterjesztett ACL ----
+ip access-list extended GYOR-VEDELEM
+ remark Gyor gyartas nem erheti el a Penzugy VLAN-t
+ deny ip 10.2.10.0 0.0.0.255 10.1.20.0 0.0.0.255
+ permit ip any any
+ exit
+
+interface Serial0/3/0
+ description WAN PPP -> R-HQ
+ ip address 172.16.0.2 255.255.255.252
+ ipv6 address 2001:db8:acad:f001::2/64
+ ipv6 ospf 1 area 0
+ encapsulation ppp
+ ppp authentication chap
+ no shutdown
+ exit
+interface GigabitEthernet0/0
+ description LAN Gyor
+ ip address 10.2.10.1 255.255.255.0
+ ipv6 address 2001:db8:acad:210::1/64
+ ipv6 ospf 1 area 0
+ ip access-group GYOR-VEDELEM in
+ no shutdown
+ exit
+
+! ---- DHCP a routeren ----
+ip dhcp excluded-address 10.2.10.1 10.2.10.20
+ip dhcp pool GYOR-LAN
+ network 10.2.10.0 255.255.255.0
+ default-router 10.2.10.1
+ dns-server 10.1.100.10
+ domain-name nordtech.local
+ exit
+
+! ---- Dinamikus forgalomiranyitas: OSPFv2 ----
+router ospf 1
+ router-id 4.4.4.4
+ network 172.16.0.2 0.0.0.0 area 0
+ network 10.2.10.1 0.0.0.0 area 0
+ passive-interface GigabitEthernet0/0
+ exit
+! ---- OSPFv3 (IPv6) ----
+ipv6 router ospf 1
+ router-id 4.4.4.4
+ exit
+
+end
+write memory

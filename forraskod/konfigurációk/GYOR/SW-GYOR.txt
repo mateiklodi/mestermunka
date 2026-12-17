@@ -1,0 +1,44 @@
+! ==== SW-GYOR (2960-24TT) – generálva: generate.py, NE szerkeszd kézzel ====
+! Beillesztés: enable -> configure terminal -> másold be -> end -> write memory
+hostname SW-GYOR
+no ip domain-lookup
+enable secret Cisco123!
+service password-encryption
+banner motd #Csak jogosult felhasznaloknak! NordTech Kft.#
+ip domain-name nordtech.local
+username admin privilege 15 secret Admin123!
+! SSH (vty csak SSH, csak a management halobol - ACL 10)
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.1.99.0 0.0.0.255
+line console 0
+ password Konzol123!
+ login
+ logging synchronous
+line vty 0 4
+ access-class 10 in
+ login local
+ transport input ssh
+ exit
+
+spanning-tree mode rapid-pvst
+
+interface range FastEthernet0/1 - 23
+ description GYOR-LAN
+ switchport mode access
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range GigabitEthernet0/1
+ description -> R-GYOR
+ switchport mode access
+ no shutdown
+ exit
+
+! ---- Nem hasznalt portok lekapcsolva ----
+interface range FastEthernet0/24
+ shutdown
+ exit
+
+end
+write memory
