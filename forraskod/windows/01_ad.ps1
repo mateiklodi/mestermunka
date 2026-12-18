@@ -132,9 +132,15 @@ if (-not (Get-DnsServerZone -Name 'nordtech.hu' -ErrorAction SilentlyContinue)) 
 }
 # A 2. (NAT, csak internet) kártya címe NE kerüljön a DNS-be: különben a nordtech.local és a dc01
 # név a NAT-os 10.0.x.x címre is feloldódik, és a kliensek azon próbálják elérni a tartományvezérlőt.
+# A NAT-kártya a saját NAT-feloldóját kérdezi (a 127.0.0.1-et a DNS-szerver nem figyeli, a belső címet
+# pedig a NAT-kártyáról nem éri el), különben a Windows „nincs internet”-et jelez. A belső kártya az
+# elsődleges, és nem visz alapértelmezett utat (a 10.1.100.1 csak a Packet Tracerben létezik).
 Get-NetAdapter | Where-Object Name -ne $InterfaceAlias | ForEach-Object {
     Set-DnsClient -InterfaceAlias $_.Name -RegisterThisConnectionsAddress $false
+    Set-DnsClientServerAddress -InterfaceAlias $_.Name -ResetServerAddresses
+    Set-NetIPInterface -InterfaceAlias $_.Name -AddressFamily IPv4 -InterfaceMetric 50
 }
+Set-NetIPInterface -InterfaceAlias $InterfaceAlias -AddressFamily IPv4 -InterfaceMetric 10 -IgnoreDefaultRoutes Enabled
 $DnsBeall = Get-DnsServerSetting -All               # a DNS-szerver csak a belső címen figyeljen
 $DnsBeall.ListeningIPAddress = @($IP)
 Set-DnsServerSetting -InputObject $DnsBeall

@@ -1,0 +1,24 @@
+H059 – az indító 14. lépésének jelszóátadása (2026-12-18, mérés a gazdagépről, PowerShell 5.1 -> ssh -> LNX01)
+
+RÉGI (P="${P%...}" belső idézőjelekkel):
+0000000   H   E   L   Y   I   _   J   E   L   S   Z   O   =   A   b   1
+0000020   2   3   4   5   !   %  \n   C   E   L   _   J   E   L   S   Z
+0000040   O   =   A   b   1   2   3   4   5   !   %  \n
+0000054
+
+ÚJ (idézőjel nélkül):
+0000000   H   E   L   Y   I   _   J   E   L   S   Z   O   =   A   b   1
+0000020   2   3   4   5   !  \n   C   E   L   _   J   E   L   S   Z   O
+0000040   =   A   b   1   2   3   4   5   !  \n
+0000052
+
+Javított paranccsal a teljes futtatas.sh (Invoke-Lx, mint az indító 14. lépése):
+Rc=0
+        "smbclient\t2:4.15.13+dfsg-0ubuntu1.14"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+lnxcl01                    : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+

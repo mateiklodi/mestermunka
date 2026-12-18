@@ -1,4 +1,4 @@
-﻿NordTech T101–T108 – 2026-12-14 21:30:12 – VM-ek: DC01 CL01 LNX01 LNXCL01 – forraskod SHA256: 95238E855FB9FF95 (51 fájl)
+﻿NordTech T101–T108 – 2026-12-18 22:00:15 – VM-ek: DC01 CL01 LNX01 LNXCL01 – forraskod SHA256: D59E62798DA2D0F1 (51 fájl)
 [DC01, NORDTECH\Rendszergazda] legalább 6 AD-felhasználó a NordTech OU-ban, csoporttagság
     felhasználók: 6
     G_Iroda: kovacs.anna, nagy.peter
@@ -19,7 +19,7 @@ PASS  T102 DHCP-hatókör a DC01-en (aktív, .100–.179)
     lnx01.nordtech.local -> 10.1.100.20
     www.nordtech.hu -> 10.1.100.20
     10.1.100.20 -> lnx01.nordtech.local
-    www.google.com -> 142.251.155.119
+    www.google.com -> 142.251.153.119
 PASS  T103 DNS-feloldás a CL01-ről (AD-zóna, nordtech.hu, PTR, külső név)
 [CL01, NORDTECH\Rendszergazda] HTTP/HTTPS a CL01-ről (IIS intranet, Apache www)
     http://intranet.nordtech.local/ -> 200
@@ -28,20 +28,20 @@ PASS  T103 DNS-feloldás a CL01-ről (AD-zóna, nordtech.hu, PTR, külső név)
     http://www.nordtech.hu/ -> 301 https://www.nordtech.hu/
 PASS  T104 HTTP/HTTPS a CL01-ről (IIS intranet, Apache www)
 [CL01, NORDTECH\szabo.eva] szabo.eva (Pénzügy) ír a Penzugy és Kozos megosztásba, visszaolvasással
-    \\DC01\Penzugy\T105-20261214-213238_szabo.eva.txt -> 'T105-20261214-213238 Penzugy'
-    \\DC01\Kozos\T105-20261214-213238_szabo.eva.txt -> 'T105-20261214-213238 Kozos'
+    \\DC01\Penzugy\T105-20261218-220227_szabo.eva.txt -> 'T105-20261218-220227 Penzugy'
+    \\DC01\Kozos\T105-20261218-220227_szabo.eva.txt -> 'T105-20261218-220227 Kozos'
 PASS  T105 szabo.eva (Pénzügy) ír a Penzugy és Kozos megosztásba, visszaolvasással
 [CL01, NORDTECH\kovacs.anna] kovacs.anna (Iroda) a Penzugy-be nem ír, a Kozos-ba igen
-    Penzugy (várt hiba): A következő elérési úthoz való hozzáférés megtagadva: „\\DC01\Penzugy\T105-20261214-213238_kovacs.anna.txt”.
-    \\DC01\Kozos\T105-20261214-213238_kovacs.anna.txt -> 'T105-20261214-213238 Kozos'
+    Penzugy (várt hiba): A következő elérési úthoz való hozzáférés megtagadva: „\\DC01\Penzugy\T105-20261218-220227_kovacs.anna.txt”.
+    \\DC01\Kozos\T105-20261218-220227_kovacs.anna.txt -> 'T105-20261218-220227 Kozos'
 PASS  T105 kovacs.anna (Iroda) a Penzugy-be nem ír, a Kozos-ba igen
 [CL01, NORDTECH\kovacs.anna] nyomtatás az NT-Nyomtato-ra (port: \\DC01\NT-Nyomtato, kovacs.anna)
     nyomtató: NT-Nyomtato  port: \\DC01\NT-Nyomtato
-    elküldve: T106-20261214-213316
+    elküldve: T106-20261218-220308
 PASS  T106 nyomtatás az NT-Nyomtato-ra (port: \\DC01\NT-Nyomtato, kovacs.anna)
 [DC01, NORDTECH\Rendszergazda] a feladat kinyomtatva: a jelölő a DC01 .prn fájljában, 307-es esemény, üres sor
-    .prn tartalmazza: T106-20261214-213316  (12/14/2026 21:33:40)
-    307: 12/14/2026 21:33:40
+    .prn tartalmazza: T106-20261218-220308  (12/18/2026 22:03:32)
+    307: 12/18/2026 22:03:32
     sorban: 0
 PASS  T106 a feladat kinyomtatva: a jelölő a DC01 .prn fájljában, 307-es esemény, üres sor
 [DC01, NORDTECH\Rendszergazda] Windows Server Backup: napi 21:00, cél a MENTES kötet

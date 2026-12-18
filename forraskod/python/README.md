@@ -1,7 +1,7 @@
 # Programozott hálózatkonfiguráció (Python)
 
-`generate.py` az `adatbazis/inventory.yaml` alapján, a `templates/` Jinja2 sablonokkal legenerálja
-mind a 11 hálózati eszköz konfigurációját a `forraskod/konfiguraciok/` mappába, plusz a kábelezési táblát.
+`generate.py` az `adatbazis/inventory.yaml` alapján, az ugyanebben a mappában lévő Jinja2 sablonokkal (`*.j2`) legenerálja
+mind a 11 hálózati eszköz konfigurációját a `forraskod/konfigurációk/` mappába, plusz a kábelezési táblát.
 
 ## Futtatás (Windows)
 ```powershell

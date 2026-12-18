@@ -65,7 +65,7 @@ A DC01 telepítése után (`allapot.txt` végén `KESZ`) másold a `07_cl01_join
 Set-ExecutionPolicy -Scope Process Bypass -Force
 .\07_cl01_join.ps1      # alapértelmezés: -DcIP 10.1.100.10 -Felhasznalo NORDTECH\Rendszergazda -InterfaceAlias Ethernet
 ```
-A szkript a DNS-t a DC01-re állítja, megvárja a tartományvezérlőt, a gépet CL01-re nevezi és jelszókérés nélkül
+A szkript a belső kártya DNS-ét a DC01-re állítja (a NAT-kártya a saját NAT-feloldóját tartja meg), megvárja a tartományvezérlőt, a gépet CL01-re nevezi és jelszókérés nélkül
 belépteti az `OU=Szamitogepek,OU=NordTech` egységbe, majd újraindítja. Ha a gép már tag, csak jelzi.
 Ha a DC01 rendszergazdai jelszava eltér a demó jelszótól: `.\07_cl01_join.ps1 -Jelszo '...'`. Napló: `C:\nt_logs\07_cl01_join.log`.
 

@@ -15,7 +15,7 @@ Az alábbi szakaszok a szkriptek egyenkénti, kézi futtatását írják le (hib
 
 ## 0. Előkészítés (egyszer)
 1. A VM-eket a `../virtualbox/00_vm_import.ps1` hozza létre (LNX01 és LNXCL01: 1. `NT-LAN` belső, 2. `NT-NAT` internet).
-2. A teljes `mestermunka-main` mappa átmásolása a VM-re (pl. `scp -r mestermunka-main felh@<IP>:~`), majd `cd ~/mestermunka-main/forraskod/linux`. Az `01_ldap.sh` a `../../adatbazis/users.csv`-t olvassa.
+2. A teljes `mestermunka-main` mappa átmásolása a VM-re (pl. `scp -r mestermunka-main felh@<IP>:~`), majd `cd ~/mestermunka-main/forraskod/Linux`. Az `01_ldap.sh` a `../../adatbazis/users.csv`-t olvassa.
 3. A statikus IP-t a `00_mind.sh` magától beállítja (lásd lent); kézi beállítás csak a szkriptenkénti futtatáshoz kell.
 
 ## 1. Futtatás – automatikusan (ajánlott)

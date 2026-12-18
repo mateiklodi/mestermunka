@@ -73,7 +73,7 @@ function Test-Vm([string]$Nev) { [bool]((& $VB list vms) -match "^`"$([regex]::E
 function Test-Fut([string]$Nev) { [bool]((& $VB list runningvms) -match "^`"$([regex]::Escape($Nev))`" ") }
 
 $DC = "DC01$Utotag"; $CL = "CL01$Utotag"; $LX = "LNX01$Utotag"; $LC = "LNXCL01$Utotag"
-# Erőforrások: 32 GB RAM / 6 fizikai mag gazdagépre méretezve. A vCPU-k összege (6) nem lépi túl a
+# Erőforrások: 32 GB RAM / 6 fizikai mag gazdagépre méretezve. A vCPU-k összege (4) nem lépi túl a
 # fizikai magok számát, mert Hyper-V (NEM) módban a túlfoglalás a vendégek lefagyásához vezetett.
 $Gepek = [ordered]@{
     $DC = @{ Ova = $OvaDC01;  Ram = 6144; Cpu = 1 }   # 1 vCPU: 2 vCPU-n Hyper-V (NEM) módban a vendég 15–29 percre megállt (TM catch-up lag)
@@ -83,7 +83,7 @@ $Gepek = [ordered]@{
 }
 if ($Profil -eq 'Kicsi') {
     # 8 GB RAM-os gazdagép: mind 1 vCPU; az indító páronként futtatja őket (egyszerre egy szerver + kliens pár, vagy a két
-    # szerver a kereszt-ellenőrzéshez), a többi mentett állapotban: egyszerre legfeljebb 3072 + 1536 = 4608 MB fut
+    # szerver a kereszt-ellenőrzéshez), a többi gép közben nem fut (a Windows gépek szabályosan leállnak, H046): egyszerre legfeljebb 3072 + 1536 = 4608 MB fut
     $Gepek[$DC].Ram = 3072; $Gepek[$CL].Ram = 1536; $Gepek[$LX].Ram = 1536; $Gepek[$LC].Ram = 1024
     foreach ($k in @($Gepek.Keys)) { $Gepek[$k].Cpu = 1 }
 }

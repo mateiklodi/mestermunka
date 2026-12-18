@@ -18,7 +18,7 @@
     8. 15. lépés: a T101–T109 tesztek (02_tesztek.ps1); 16. lépés (csak sikeres futás után): a telepítés és a tesztek
        idejére tiltott automatikus frissítés visszaengedése a vendégeken (frissítést nem indít)
     9. összesítő tábla (lépés, idő, eredmény); hiba esetén nem nulla kilépési kód
-  Profil: -Profil Auto|Teljes|Kicsi – 24 GB RAM alatt a Kicsi profil páronként fut (Windows-pár, Linux-pár, kereszt-ellenőrzés; a többi mentett állapotban).
+  Profil: -Profil Auto|Teljes|Kicsi – 24 GB RAM alatt a Kicsi profil páronként fut (Windows-pár, Linux-pár, kereszt-ellenőrzés; a többi gép közben nem fut).
 
   Jelszavak: a demó jelszavak paraméterként adhatók meg (alapértelmezés: a labor bemutató jelszavai,
   ugyanazok, mint a többi szkriptben).
@@ -66,7 +66,7 @@ if (-not $VB) { Write-Host 'HIBA: nem található a VBoxManage.exe – telepíts
 $DC = "DC01$Utotag"; $CL = "CL01$Utotag"; $LX = "LNX01$Utotag"; $LC = "LNXCL01$Utotag"
 $GepRam = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
 if ($Profil -eq 'Auto') { $Profil = if ($GepRam -ge 24) { 'Teljes' } else { 'Kicsi' } }
-# Kicsi: egyszerre egy pár fut (DC01 + CL01, majd LNX01 + LNXCL01, végül DC01 + LNX01), a többi mentett állapotban
+# Kicsi: egyszerre egy pár fut (DC01 + CL01, majd LNX01 + LNXCL01, végül DC01 + LNX01), a többi gép közben nem fut
 $Kicsi = ($Profil -eq 'Kicsi')
 $Tartalek = if ($Kicsi) { 512 } else { 1024 }      # MB szabad RAM a VM igényén felül, induláskor
 Write-Host "Profil: $Profil (fizikai RAM: $GepRam GB)"
@@ -897,7 +897,9 @@ $L13 = {
     Get-UtolsoSor $r.Ki 'KÉSZ'
 }
 $L14 = {
-    $r = Invoke-Lx $PortLX "read -r P; P=`"`${P%`$'\r'}`"; CEL_JELSZO=`"`$P`" HELYI_JELSZO=`"`$P`" bash ~/mestermunka-main/forraskod/linux/ansible/futtatas.sh" $LinuxJelszo
+    # Idézőjel nélkül: a PowerShell 5.1 a natív parancsnak (ssh) átadott belső "-eket elrontja, ettől a jelszó végére
+    # egy '%' került, és az Ansible „Incorrect sudo password”-del állt le (H059). A \r-t és a BOM-ot az Invoke-Lx levágja.
+    $r = Invoke-Lx $PortLX "read -r P; CEL_JELSZO=`$P HELYI_JELSZO=`$P bash ~/mestermunka-main/forraskod/linux/ansible/futtatas.sh" $LinuxJelszo
     if ($r.Rc -ne 0) { throw (Get-HibaSzoveg "$LX ansible/futtatas.sh" $r) }
     Get-UtolsoSor $r.Ki 'ok=\d+'
 }

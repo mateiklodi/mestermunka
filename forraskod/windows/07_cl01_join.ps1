@@ -34,14 +34,16 @@ $Srv    = "_ldap._tcp.dc._msdcs.$Domain"
 New-Item -Path 'C:\nt_logs' -ItemType Directory -Force | Out-Null
 Start-Transcript -Path 'C:\nt_logs\07_cl01_join.log' -Append | Out-Null
 
-# 0. Névfeloldás: minden kártya a DC01 DNS-ét használja (a NAT-kártya DHCP-ből kapott 10.0.x.1-es
-#    DNS-e különben versenyezne a belsővel), a NAT-kártya nem regisztrál, a belső kártya az elsődleges.
+# 0. Névfeloldás és útvonal: a belső kártya az elsődleges (DC01 DNS), a NAT-kártya a saját DHCP-s
+#    NAT-feloldóját (10.0.x.1) tartja meg és nem regisztrál. A DC01-et kérdezni a NAT-kártyáról nem lehet
+#    (a csomag a NAT felé menne ki): így minden névfeloldás 12 s volt, és a Windows „nincs internet”-et jelzett.
+#    A belső kártya nem visz alapértelmezett utat (a 10.1.100.1 csak a Packet Tracerben létezik), az internet a NAT-on megy.
 Get-NetAdapter | Where-Object Name -ne $InterfaceAlias | ForEach-Object {
-    Set-DnsClientServerAddress -InterfaceAlias $_.Name -ServerAddresses $DcIP
+    Set-DnsClientServerAddress -InterfaceAlias $_.Name -ResetServerAddresses
     Set-DnsClient -InterfaceAlias $_.Name -RegisterThisConnectionsAddress $false
     Set-NetIPInterface -InterfaceAlias $_.Name -AddressFamily IPv4 -InterfaceMetric 50
 }
-Set-NetIPInterface -InterfaceAlias $InterfaceAlias -AddressFamily IPv4 -InterfaceMetric 10
+Set-NetIPInterface -InterfaceAlias $InterfaceAlias -AddressFamily IPv4 -InterfaceMetric 10 -IgnoreDefaultRoutes Enabled
 Clear-DnsClientCache
 
 # 1. Már tartománytag? Akkor nincs teendő.

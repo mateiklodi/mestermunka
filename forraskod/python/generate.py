@@ -4,8 +4,8 @@ NordTech Kft. – programozott hálózatkonfiguráció (vizsgaremek).
 
 Mit csinál?
   Beolvassa az adatbazis/inventory.yaml fájlt (címterv, eszközök, VLAN-ok, NAT, VPN),
-  és Jinja2 sablonokból (templates/) legenerálja MINDEN hálózati eszköz konfigurációját
-  a forraskod/konfiguraciok/<telephely>/<eszköz>.txt fájlokba, valamint egy
+  és az e fájl melletti Jinja2 sablonokból (*.j2) legenerálja MINDEN hálózati eszköz konfigurációját
+  a forraskod/konfigurációk/<telephely>/<eszköz>.txt fájlokba, valamint egy
   kábelezési táblát (kabelezes.txt).
 
 Miért jó?
@@ -27,8 +27,8 @@ from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parents[2]          # a projekt gyökérmappája (mestermunka / mestermunka-main)
 INVENTORY = ROOT / "adatbazis" / "inventory.yaml"
-OUT = ROOT / "forraskod" / "konfiguraciok"
-TEMPLATES = Path(__file__).resolve().parent / "templates"
+OUT = ROOT / "forraskod" / "konfigurációk"
+TEMPLATES = Path(__file__).resolve().parent
 
 TEMPLATE_BY_ROLE = {"router": "router.j2", "mls": "mls.j2", "access": "access.j2",
                     "asa": "asa.j2", "isp": "isp.j2"}

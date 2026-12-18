@@ -35,7 +35,7 @@ allapot sysctl "elakadás elleni háló: softlockup -> újraindulás 10 s múlva
 # --- 0. Az automatikus frissítés ne fogja a csomagkezelőt telepítés közben ---------------
 # Rendszerindítás után az unattended-upgrade (apt-daily) percekig zárolja a dpkg-t, ezért
 # a 01_ldap.sh több mint 10 percig csak várakozott ("Waiting for cache lock"). A háttérfrissítést
-# a telepítés idejére szüneteltetjük, a végén visszakapcsoljuk. A csak letöltő (download-only)
+# a telepítés idejére szüneteltetjük; a sikeres tesztek után az indító 16. lépése engedi vissza. A csak letöltő (download-only)
 # futást biztonságos leállítani. A valódi frissítést (apt-daily-upgrade) is szabályosan leállítjuk: az
 # unattended-upgrade a SIGTERM-re a folyamatban lévő csomagot még befejezi, utána kilép (mint gépleállításkor);
 # friss gépen ez a frissítés egy óránál tovább is futhat, és addig fogja a dpkg-zárat (mért: 54 perc).

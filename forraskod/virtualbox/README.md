@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File forraskod\virtualbox\01_telepites_indit
   - RAM: Teljes profil: legalább 24 GB (32 GB ajánlott), a négy VM együtt kb. 15 GB-ot kap; Kicsi profil: legalább 8 GB.
   - CPU: 6 processzormag ajánlott (a VM-ek együtt 4 vCPU-t kapnak).
   - **8 GB RAM-os gépen:** `-Profil Kicsi` (az alapértelmezett `-Profil Auto` 24 GB alatt ezt választja magától) – lásd lent, *Profilok*.
-- **Internet a vendégeknek** (NAT): csomagtelepítés, Chrome letöltése.
+- **Internet a vendégeknek** (NAT): csomagtelepítés, Chrome letöltése; a NAT-hálózat a telepítés után is bekötve marad, a gépek ezen érik el az internetet (H058).
 - **VirtualBox-verzió:** a 7.1.10 előtti `VBoxManage` Windows-gazdán a `guestcontrol run` végén összeomolhat (VirtualBox bug #22175, 7.1.6-on mérve: a kimenet és a kilépési kód elvész, a vendégen a parancs lefut). Az indító és a tesztek ezért a vendég eredményét egyedi jelölőfájlból olvassák ki (KEZDET / VEGE + NT_RC), így 7.1.6-tal is megbízhatóan működnek; az előfeltétel-ellenőrzés 7.1.10 alatt figyelmeztet.
 - **A Hyper-V maradhat bekapcsolva:** a VirtualBox ilyenkor lassabb (NEM) módban fut, de működik.
 
@@ -58,7 +58,7 @@ Minden útvonal a szkript helyéhez képest számolódik, így bármely gépen �
 | 3 | DC01 vendég-előkészítés | ha nincs Guest Additions: GA-ISO csatolása, telepítés a konzolra gépelve (Ctrl+Alt+Del, belépés, Win+R) |
 | 4 | LNX01 vendég-előkészítés | ha nincs SSH: generált ISO (`s.sh` + a gazdagép kulcsa), openssh-server telepítése a konzolon (tty3) |
 | 5 | LNXCL01 klón | az előkészített LNX01 „alap” pillanatképéről |
-| 6–7 | szkriptek bemásolása | `guestcontrol copyto` (Windows), `scp` (Linux); `forraskod\windows` / `forraskod\linux` + `adatbazis` |
+| 6–7 | szkriptek bemásolása | `guestcontrol copyto` (Windows), `scp` (Linux); `forraskod\windows` / `forraskod\Linux` + `adatbazis` |
 | 8–10 | DC01 `00_telepites_mind.ps1` (SYSTEM ütemezett feladat, újraindításokon át) és LNX01 `00_mind.sh` párhuzamosan | a vendég állapotfájlja alapján várunk (`C:\nt_logs\allapot.txt` → `KESZ`, `/var/log/nordtech/allapot.txt` → `mind KESZ`) |
 | 11 | CL01: `07_cl01_join.ps1` | tartományba léptetés, újraindulás után a tagság ellenőrzése |
 | 12 | CL01: Chrome a GPO-ból, nyomtató | `chrome.exe` megjelenése; a `07_cl01_join.ps1` ismét: helyi `NT-Nyomtato` (x86 Generic / Text Only illesztő, port: `\\DC01\NT-Nyomtato`) – a 32 bites kliens Point and Printtel nem tud csatlakozni a csak x64 illesztős megosztáshoz |
@@ -97,7 +97,7 @@ Az indító 15. lépése automatikusan futtatja. Külön is indítható a gazdag
   - T107 Windows Server Backup (21:00, MENTES kötet);
   - T108 Chrome a GPO-ból;
   - T109 frissítési szabályzat: `NoAutoUpdate` = 1 a DC01-en és a CL01-en a tesztek idején.
-- **Linux-oldal:** a `forraskod\linux\teszt_T101-T108.sh` az LNX01-en, a kliensoldali részek az LNXCL01-en.
+- **Linux-oldal:** a `forraskod\Linux\teszt_T101-T108.sh` az LNX01-en, a kliensoldali részek az LNXCL01-en.
   - T101 LDAP;
   - T102 Kea: DHCPDISCOVER az LNXCL01-ről (`nmap --script broadcast-dhcp-discover -e enp0s3`), a válaszok közül a „Server Identifier: 10.1.100.20” ajánlatot várja (split-scope: a DC01 is válaszolhat);
   - T103 BIND9;
@@ -118,7 +118,7 @@ Az indító 15. lépése automatikusan futtatja. Külön is indítható a gazdag
 | `-OvaMappa` | a projekt gyökérmappájának szülője | az OVA-k helye; a fájlnevek: `-OvaDC01`, `-OvaCL01`, `-OvaLNX01` |
 | `-Cel` | `<a projekt gyökérmappájának meghajtója>:\VMs` | VM-ek, lemezek, ideiglenes fájlok |
 | `-CsakEllenorzes`, `-NemTesztel` | – | csak előfeltétel-ellenőrzés; a 15. lépés (tesztek) kihagyása |
-| `-Profil` | `Auto` | `Auto`: 24 GB RAM felett `Teljes`, alatta `Kicsi`; kézzel is megadható |
+| `-Profil` | `Auto` | `Auto`: legalább 24 GB RAM-mal `Teljes`, alatta `Kicsi`; kézzel is megadható |
 | `-Utotag`, `-BelsoHalo`, `-NatHalo`, `-NatCim`, `-SshPort`, `-NemAllitjaGepmappat` | üres, `NT-LAN`, `NT-NAT`, `10.0.3`, `2223` | próba-példány a működő gépek mellé (pl. `-Utotag -TESZT -Cel <meghajtó>:\VMs\teszt -BelsoHalo NT-LAN-TESZT -NatHalo NT-NAT-TESZT -NatCim 10.0.4 -SshPort 2233 -NemAllitjaGepmappat`) |
 | `-WinJelszo`, `-ClHelyiJelszo`, `-LinuxJelszo` | a labor demó jelszavai | éles környezetben kötelező megadni |
 
